@@ -22,7 +22,7 @@
   # the app itself: a visitor whose journal has not been copied yet goes through move.html first (it copies, then redirects)
   RewriteCond %{HTTP_HOST} ^trademath\.in$ [NC]
   RewriteCond %{HTTP_COOKIE} !(^|;\s*)tm_moved=1
-  RewriteCond %{HTTP_USER_AGENT} !(bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|validator) [NC]
+  RewriteCond %{HTTP_USER_AGENT} !(bot|crawl|spider|slurp|google-|googleother|facebookexternalhit|embedly|preview|lighthouse|validator) [NC]
   RewriteCond %{REQUEST_METHOD} =GET
   RewriteRule ^(index\.html)?$ move.html [L]
   # the journal template was renamed with the product
@@ -80,6 +80,14 @@ ErrorDocument 404 /404.html
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
+
+# ── Old address: never cached ──
+# trademath.in answers search engines and first-time visitors differently, so Hostinger's cache must not reuse one answer
+# for the other (a visitor who got the search engines' redirect would skip the journal copy).
+SetEnvIfNoCase Host "^(www\.)?trademath\.in$" tm_old_address
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store" env=tm_old_address
+</IfModule>
 
 # ── Security headers ──
 <IfModule mod_headers.c>
