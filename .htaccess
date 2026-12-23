@@ -38,6 +38,8 @@
   RewriteCond %{HTTP_HOST} ^castlingtrader\.com$ [NC]
   RewriteRule ^$ /tradingmath/ [R=302,L]
   RewriteCond %{HTTP_HOST} ^castlingtrader\.com$ [NC]
+  RewriteRule ^tradingmath$ /tradingmath/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^castlingtrader\.com$ [NC]
   RewriteRule ^tradingmath/index\.html$ /tradingmath/ [R=301,L]
   RewriteCond %{HTTP_HOST} ^castlingtrader\.com$ [NC]
   RewriteRule ^tradingmath/(journal|planner|settings|profile)/$ /tradingmath/$1 [R=301,L]
