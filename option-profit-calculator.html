@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Option Profit Calculator: Nifty Call and Put Payoff</title>
+<meta name="description" content="See what a call or put makes or loses at expiry for any Nifty, Bank Nifty or stock price. Shows break-even, maximum loss and a payoff chart.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/option-profit-calculator.html">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="Option profit and loss calculator">
+<meta property="og:description" content="See what a call or put makes or loses at expiry for any Nifty, Bank Nifty or stock price. Shows break-even, maximum loss and a payoff chart.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/option-profit-calculator.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Option profit and loss calculator", "description": "See what a call or put makes or loses at expiry for any Nifty, Bank Nifty or stock price. Shows break-even, maximum loss and a payoff chart.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/option-profit-calculator.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-IN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://castlingtrader.com/tradingmath/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Option profit and loss calculator", "item": "https://castlingtrader.com/tradingmath/option-profit-calculator.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="Guides"><a href="position-size-calculator-india.html">Position size</a><a href="risk-reward-ratio-explained.html">Risk-reward</a><a href="nse-fno-lot-sizes.html">Lot sizes</a><a href="trading-journal-india.html">Journal</a><a href="guides.html">All guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="guides.html">Guides</a></p>
+<h1>Option profit and loss calculator</h1>
+<p class="g-lede">Type in the strike, the premium and where you think the index will finish. You get the profit or loss at expiry, the break-even level and the shape of the whole trade.</p>
+<div class="g-tool"><h3>Profit or loss at expiry</h3>
+<div class="gt-grid">
+<label>Option<select id="o_k"><option value="C">Call (CE)</option><option value="P">Put (PE)</option></select></label>
+<label>You are<select id="o_s"><option value="B">Buying</option><option value="S">Selling</option></select></label>
+<label>Strike price<input id="o_x" type="number" min="1" step="50" value="25000"></label>
+<label>Premium (₹)<input id="o_p" type="number" min="0.05" step="0.05" value="120"></label>
+<label>Lot size<input id="o_l" type="number" min="1" step="1" value="65"></label>
+<label>Lots<input id="o_n" type="number" min="1" step="1" value="1"></label>
+<label>Price at expiry<input id="o_e" type="number" min="0" step="10" value="25200"></label>
+</div><div class="gt-out"><div class="gt-res"><small>Profit or loss</small><b id="o_r">-</b></div><div class="gt-res"><small>Break-even</small><b id="o_b">-</b></div><div class="gt-res"><small>Most you can lose</small><b id="o_ml">-</b></div><div class="gt-res"><small>Most you can make</small><b id="o_mp">-</b></div><div class="gt-res"><small>Option worth at expiry</small><b id="o_v">-</b></div></div>
+<svg id="o_g" viewBox="0 0 640 220" role="img" aria-label="Payoff at expiry" style="width:100%;height:auto;margin-top:14px;display:block"></svg>
+<p class="g-fine" id="o_note"></p></div>
+
+<h2>The sums</h2>
+<p>At expiry only one thing matters: how far the option finished in the money. For a call that is the index minus the strike. For a put it is the strike minus the index. If the answer is below zero, the option is worth nothing.</p>
+<div class="g-formula">Buyer's result = (Value at expiry − Premium) × Lot size × Lots</div>
+<p>The seller gets the exact opposite, before charges. Every rupee one side makes comes from the other.</p>
+
+<h2>One trade, six endings</h2>
+<p>A Nifty 25,000 call at ₹120, one lot of 65. The buyer has paid ₹7,800.</p>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Nifty at expiry</th><th>Buyer</th><th>Seller</th></tr></thead><tbody>
+<tr><td>24,800</td><td>−₹7,800</td><td>+₹7,800</td></tr>
+<tr><td>25,000</td><td>−₹7,800</td><td>+₹7,800</td></tr>
+<tr><td>25,060</td><td>−₹3,900</td><td>+₹3,900</td></tr>
+<tr><td>25,120</td><td>₹0</td><td>₹0</td></tr>
+<tr><td>25,200</td><td>+₹5,200</td><td>−₹5,200</td></tr>
+<tr><td>25,400</td><td>+₹18,200</td><td>−₹18,200</td></tr>
+</tbody></table></div>
+<p>Look at the 25,060 row. Nifty went up 60 points, the buyer was right about direction, and still lost half the premium. The market has to clear 25,120 before the trade earns anything. Being right is not enough with bought options. You have to be right by more than you paid.</p>
+
+<h2>If you sell the option before expiry</h2>
+<p>Most people do. Then the strike drops out of the calculation completely:</p>
+<div class="g-formula">Result = (Selling price − Buying price) × Lot size × Lots</div>
+<p>Bought at ₹120 and sold at ₹155 is 35 × 65 = ₹2,275 a lot, whatever Nifty is doing. The hard part is guessing that ₹155 in advance, because it depends on the days left and on volatility as well as the index. A calculator that claims to know it is using a model, and the model is usually wrong in the hour you need it. Charges on this kind of trade are on the <a href="brokerage-calculator.html">brokerage calculator</a>.</p>
+
+<h2>Reading the chart as a seller</h2>
+<p>Switch the calculator to "Selling" and the picture flips. The flat part is now your profit and it stops at the premium. The slope is your loss, and on a sold call it has no end. That is why a seller has to keep a large margin with the broker while a buyer only pays the premium.</p>
+
+<h2>Common questions</h2>
+<h3>Why did my call lose money when Nifty went up?</h3><p>Usually one of two things. The rise was smaller than the premium you paid, or it came too slowly and the option lost time value faster than it gained from the move.</p>
+<h3>Can I lose more than the premium?</h3><p>Not on an index option you bought, apart from charges. On a stock option held to expiry in the money, you may have to take or give delivery of shares, which needs far more cash than the premium.</p>
+<h3>Does it work for Bank Nifty, Sensex and stocks?</h3><p>Yes. Change the lot size. Current ones are on the <a href="nse-fno-lot-sizes.html">lot size page</a>.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="capital-for-option-trading.html">How much capital for option trading</a>: a sensible minimum for buying and for selling</li><li><a href="option-lot-position-size.html">How many lots to trade</a>: working back from your risk</li><li><a href="brokerage-calculator.html">Brokerage calculator</a>: what the round trip costs</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. This page is for education and is not investment advice. Markets carry risk of loss. Examples are hypothetical. Charges, margins and contract sizes change, so check the current figures with your broker and the exchange before you trade.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="guides.html">All guides</a> · <a href="position-size-calculator-india.html">Position size</a> · <a href="risk-reward-ratio-explained.html">Risk-reward</a> · <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a> · <a href="trading-journal-india.html">Trading journal</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://razorpay.me/@trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><br>Free tools: <a href="brokerage-calculator.html">Brokerage calculator</a> · <a href="mcx-lot-size.html">MCX lot sizes</a> · <a href="trading-compounding-calculator.html">Compounding calculator</a> · <a href="profit-factor-calculator.html">Profit factor</a> · <a href="break-even-win-rate-calculator.html">Break-even win rate</a> · <a href="stop-loss-calculator.html">Stop-loss calculator</a> · <a href="stock-average-calculator.html">Stock average calculator</a> · <a href="losing-streak-probability.html">Losing streak odds</a> · <a href="trading-journal-excel-template.html">Journal template</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+function inr(n,d){d=d||0;return (n<0?"\u2212":"")+"\u20b9"+Math.abs(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function val(k,x,s){return k==="C"?Math.max(0,s-x):Math.max(0,x-s)}
+function run(){var k=$("o_k").value,sd=$("o_s").value==="B"?1:-1,x=num("o_x"),p=num("o_p"),q=num("o_l")*num("o_n"),e=num("o_e"),g=$("o_g");
+ if(!(x>0&&p>0&&q>0&&e>=0)){["o_r","o_b","o_ml","o_mp","o_v"].forEach(function(i){$(i).textContent="-"});g.innerHTML="";$("o_note").textContent="";return}
+ var f=function(s){return sd*(val(k,x,s)-p)*q},r=f(e),b=k==="C"?x+p:x-p,far=k==="C"?"Unlimited":inr(Math.max(0,x-p)*q);
+ $("o_r").textContent=inr(r);$("o_r").className=r>=0?"pos":"neg";$("o_b").textContent=b.toLocaleString("en-IN",{maximumFractionDigits:2});$("o_ml").textContent=sd>0?inr(p*q):far;$("o_mp").textContent=sd>0?far:inr(p*q);$("o_v").textContent=inr(val(k,x,e),2);
+ var w=Math.max(p*3,Math.abs(e-x)*1.25),lo=Math.max(0,x-w),hi=x+w,ys=[f(lo),f(x),f(hi),0],mn=Math.min.apply(0,ys),mx=Math.max.apply(0,ys),X=function(s){return 20+(s-lo)/(hi-lo)*600},Y=function(v){return 190-(v-mn)/(mx-mn||1)*165};
+ var t=function(a,y,s,c){return '<text x="'+a+'" y="'+y+'" font-size="12" text-anchor="middle" fill="var('+(c||"--fg3")+')">'+s+"</text>"};
+ g.innerHTML='<line x1="20" x2="620" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--border)" stroke-width="1.5"/><polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" points="'+[lo,x,hi].map(function(s){return X(s)+","+Y(f(s))}).join(" ")+'"/><circle cx="'+X(e)+'" cy="'+Y(r)+'" r="6" fill="var(--'+(r>=0?"green":"red")+')"/>'+t(X(x),212,"Strike")+(Math.abs(X(b)-X(x))>70&&b>lo?t(X(b),212,"Break-even"):"");
+ $("o_note").textContent="Result at expiry, before charges. The dot is the price you typed."}
+["o_k","o_s","o_x","o_p","o_l","o_n","o_e"].forEach(function(i){$(i).addEventListener("input",run)});run();
+})();</script>
+</body>
+</html>

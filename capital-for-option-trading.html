@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Much Capital Is Required for Option Trading?</title>
+<meta name="description" content="How much money you need to buy or sell options in India: the minimum to place one Nifty lot, what is sensible, and a calculator that works from your stop loss.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/capital-for-option-trading.html">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="How much capital is required for option trading?">
+<meta property="og:description" content="How much money you need to buy or sell options in India: the minimum to place one Nifty lot, what is sensible, and a calculator that works from your stop loss.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/capital-for-option-trading.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How much capital is required for option trading?", "description": "How much money you need to buy or sell options in India: the minimum to place one Nifty lot, what is sensible, and a calculator that works from your stop loss.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/capital-for-option-trading.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-IN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://castlingtrader.com/tradingmath/guides.html"}, {"@type": "ListItem", "position": 3, "name": "How much capital is required for option trading?", "item": "https://castlingtrader.com/tradingmath/capital-for-option-trading.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="Guides"><a href="position-size-calculator-india.html">Position size</a><a href="risk-reward-ratio-explained.html">Risk-reward</a><a href="nse-fno-lot-sizes.html">Lot sizes</a><a href="trading-journal-india.html">Journal</a><a href="guides.html">All guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="guides.html">Guides</a></p>
+<h1>How much capital is required for option trading?</h1>
+<p class="g-lede">You can buy one Nifty option with a few thousand rupees. Whether you should is another matter. This works out the amount that lets you be wrong several times in a row and keep going.</p>
+<div class="g-tool"><h3>Capital for buying options</h3>
+<div class="gt-grid">
+<label>Premium (₹)<input id="k_p" type="number" min="0.05" step="0.05" value="120"></label>
+<label>Stop, points below<input id="k_s" type="number" min="0.05" step="0.5" value="25"></label>
+<label>Lot size<input id="k_l" type="number" min="1" step="1" value="65"></label>
+<label>Risk per trade (%)<input id="k_r" type="number" min="0.1" max="100" step="0.1" value="2"></label>
+<label>Losses in a row to plan for<input id="k_n" type="number" min="1" max="50" step="1" value="8"></label>
+</div><div class="gt-out"><div class="gt-res"><small>Bare minimum, one lot</small><b id="k_m">-</b></div><div class="gt-res"><small>Loss if stopped</small><b id="k_1">-</b></div><div class="gt-res"><small>Sensible capital</small><b id="k_c">-</b></div><div class="gt-res"><small>Left after the losing run</small><b id="k_a">-</b></div></div>
+<p class="g-fine" id="k_note" style="margin-top:10px"></p></div>
+
+<h2>The short answer</h2>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>What you want to do</th><th>To place the trade</th><th>To do it sensibly</th></tr></thead><tbody>
+<tr><td>Buy one Nifty option at ₹120</td><td>₹7,800</td><td>About ₹80,000</td></tr>
+<tr><td>Buy one Bank Nifty option at ₹300</td><td>₹9,000</td><td>About ₹90,000</td></tr>
+<tr><td>Sell one Nifty option with no hedge</td><td>₹1 lakh to ₹1.5 lakh margin</td><td>Well above the margin</td></tr>
+<tr><td>Sell with a bought option as a hedge</td><td>Much less, set by the strikes</td><td>Several times the maximum loss</td></tr>
+</tbody></table></div>
+<p>The two buying rows assume 2% risk, with a stop 25 points below on Nifty and 60 points below on Bank Nifty. The margin figures for selling move around with volatility and the strike. Published estimates for a naked Nifty lot in 2026 differ widely, so put your exact strike in your broker's margin calculator before you plan anything around it.</p>
+
+<h2>Why ₹10,000 is not enough, even though it works</h2>
+<p>With ₹10,000 you can pay ₹7,800 for a lot at ₹120. A 25-point stop then costs ₹1,625, which is 16% of the account. Two of those and you are down to ₹6,750, less than the price of the next lot. You would be out of the game after a perfectly ordinary week.</p>
+<p>With ₹80,000 the same two losses take 4%. You are annoyed, and you carry on. Nothing about your skill changed between those two cases.</p>
+
+<h2>How the calculator gets there</h2>
+<div class="g-formula">Capital = (Stop in points × Lot size) ÷ Risk %</div>
+<p>For 25 points on a lot of 65, that is ₹1,625 ÷ 0.02 = ₹81,250. At 1% risk it doubles to ₹1,62,500. At 5% it is only ₹32,500, but eight losses in a row would then cost you about 40% of it.</p>
+<p>Eight in a row is not a scare number. A trader who wins 40% of the time has roughly a four in five chance of meeting a run that long within 250 trades. You can check your own case on the <a href="losing-streak-probability.html">losing streak page</a>.</p>
+
+<h2>If you have less than that</h2>
+<ul>
+<li><b>Trade shares first.</b> With ₹20,000 you can buy 10 shares with a ₹20 stop and risk 1%. You learn entries, exits and patience for the price of a lunch.</li>
+<li><b>Paper trade options</b> and write every one down in a <a href="trading-journal-india.html">journal</a>. After fifty trades you will know your real stop size, which is the number this whole page depends on.</li>
+<li><b>Do not buy ₹5 options because they are cheap.</b> A lot costs ₹325, and the round trip in charges alone is close to ₹50. Most of them expire at zero.</li>
+</ul>
+
+<h2>What selling really asks for</h2>
+<p>Selling options wins often and loses big. The margin is only what the broker needs to let you in. On a sharp day the loss on one naked lot can be larger than several months of collected premium, and the broker may ask for more margin at the same moment. If you want to learn selling, begin with a hedged spread, where the worst case is known before you start.</p>
+
+<h2>Common questions</h2>
+<h3>Can I start option trading with ₹5,000?</h3><p>You can place an order. You cannot manage risk at that size, because the lot is fixed and even a small stop is a large share of the account.</p>
+<h3>Is there an official minimum?</h3><p>No minimum balance is set for buying options. You need the full premium up front. For selling, the exchange sets the margin. Your broker also has to switch on F&amp;O for you, and usually asks for proof of income.</p>
+<h3>Should this be money I might need?</h3><p>No. Rent, fees, emergency savings and anything borrowed should stay out of it. SEBI's study for 2024-25 found that about 91% of individual F&amp;O traders lost money that year.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="option-lot-position-size.html">How many lots to trade</a>: once the capital is settled</li><li><a href="option-profit-calculator.html">Option profit calculator</a>: what the trade can make or lose at expiry</li><li><a href="how-much-to-risk-per-trade.html">How much to risk per trade</a>: 1%, 2% or something else</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. This page is for education and is not investment advice. Markets carry risk of loss. Examples are hypothetical. Charges, margins and contract sizes change, so check the current figures with your broker and the exchange before you trade.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="guides.html">All guides</a> · <a href="position-size-calculator-india.html">Position size</a> · <a href="risk-reward-ratio-explained.html">Risk-reward</a> · <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a> · <a href="trading-journal-india.html">Trading journal</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://razorpay.me/@trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><br>Free tools: <a href="brokerage-calculator.html">Brokerage calculator</a> · <a href="mcx-lot-size.html">MCX lot sizes</a> · <a href="trading-compounding-calculator.html">Compounding calculator</a> · <a href="profit-factor-calculator.html">Profit factor</a> · <a href="break-even-win-rate-calculator.html">Break-even win rate</a> · <a href="stop-loss-calculator.html">Stop-loss calculator</a> · <a href="stock-average-calculator.html">Stock average calculator</a> · <a href="losing-streak-probability.html">Losing streak odds</a> · <a href="trading-journal-excel-template.html">Journal template</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+function inr(n,d){d=d||0;return (n<0?"\u2212":"")+"\u20b9"+Math.abs(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function run(){var p=num("k_p"),s=num("k_s"),l=num("k_l"),r=num("k_r")/100,n=num("k_n");
+ if(!(p>0&&s>0&&l>0&&r>0&&r<=1&&n>0)){["k_m","k_1","k_c","k_a"].forEach(function(i){$(i).textContent="-"});$("k_note").textContent="";return}
+ s=Math.min(s,p);var a=s*l,c=Math.max(a/r,p*l),left=c-a*n;$("k_m").textContent=inr(p*l);$("k_1").textContent=inr(a);$("k_c").textContent=inr(c);$("k_a").textContent=left>0?inr(left):"Nothing";$("k_a").className=left>c*.7?"pos":"neg";
+ $("k_note").textContent="Trading one lot each time, "+n+" straight losses take "+Math.min(100,a*n/c*100).toFixed(0)+"% of that capital. "+(left<p*l?"You could no longer buy the same lot.":"You could still take the next trade.")}
+["k_p","k_s","k_l","k_r","k_n"].forEach(function(i){$(i).addEventListener("input",run)});run();
+})();</script>
+</body>
+</html>

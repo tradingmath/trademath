@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liquidation Price Calculator for Crypto Futures</title>
+<meta name="description" content="Estimate the liquidation price of a long or short crypto futures trade from entry, leverage and maintenance margin, and check that your stop is hit first.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/liquidation-price-calculator.html">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="Liquidation price calculator">
+<meta property="og:description" content="Estimate the liquidation price of a long or short crypto futures trade from entry, leverage and maintenance margin, and check that your stop is hit first.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/liquidation-price-calculator.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Liquidation price calculator", "description": "Estimate the liquidation price of a long or short crypto futures trade from entry, leverage and maintenance margin, and check that your stop is hit first.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/liquidation-price-calculator.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-IN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://castlingtrader.com/tradingmath/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Liquidation price calculator", "item": "https://castlingtrader.com/tradingmath/liquidation-price-calculator.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="Guides"><a href="position-size-calculator-india.html">Position size</a><a href="risk-reward-ratio-explained.html">Risk-reward</a><a href="nse-fno-lot-sizes.html">Lot sizes</a><a href="trading-journal-india.html">Journal</a><a href="guides.html">All guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="guides.html">Guides</a></p>
+<h1>Liquidation price calculator</h1>
+<p class="g-lede">Find roughly where the exchange will close your crypto futures trade for you, and whether your stop loss gets there first. Works for isolated margin on BTC, ETH and other coins.</p>
+<div class="g-tool"><h3>Where would I be liquidated?</h3>
+<div class="gt-grid">
+<label>Direction<select id="q_d"><option value="1">Long</option><option value="-1">Short</option></select></label>
+<label>Entry price ($)<input id="q_e" type="number" min="0.0001" step="any" value="90000"></label>
+<label>Leverage<input id="q_l" type="number" min="1" max="200" step="1" value="25"></label>
+<label>Maintenance margin (%)<input id="q_m" type="number" min="0" max="50" step="0.05" value="0.5"></label>
+<label>Stop-loss price ($)<input id="q_s" type="number" min="0" step="any" value="88500"></label>
+</div><div class="gt-out"><div class="gt-res"><small>Liquidation price</small><b id="q_p">-</b></div><div class="gt-res"><small>Distance from entry</small><b id="q_g">-</b></div><div class="gt-res"><small>Your stop</small><b id="q_o">-</b></div><div class="gt-res"><small>Highest leverage for this stop</small><b id="q_x">-</b></div></div>
+<p class="g-fine" id="q_note" style="margin-top:10px"></p></div>
+
+<h2>The formula</h2>
+<div class="g-formula">Long = Entry × (1 − 1 ÷ Leverage + Maintenance margin)<br>Short = Entry × (1 + 1 ÷ Leverage − Maintenance margin)</div>
+<p>With 25x leverage you have put up 4% of the position. The exchange does not wait for all 4% to go. It steps in when what is left falls to the maintenance margin, 0.5% in this example. So a long at $90,000 is closed near $86,850, a fall of 3.5%.</p>
+<p>We checked the formula against the example in <a href="https://delta-exchange.github.io/user-guide/docs/trading-guide/Liquidation" rel="noopener">Delta Exchange's user guide</a>: a long at 10,000 with 100x leverage and 0.5% maintenance margin. Both give 9,950.</p>
+
+<h2>How close is it at each leverage?</h2>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Leverage</th><th>Long from $90,000 liquidated near</th><th>Move against you</th></tr></thead><tbody>
+<tr><td>5x</td><td>$72,450</td><td>19.5%</td></tr>
+<tr><td>10x</td><td>$81,450</td><td>9.5%</td></tr>
+<tr><td>25x</td><td>$86,850</td><td>3.5%</td></tr>
+<tr><td>50x</td><td>$88,650</td><td>1.5%</td></tr>
+<tr><td>100x</td><td>$89,550</td><td>0.5%</td></tr>
+</tbody></table></div>
+<p>Bitcoin moves 2% on an unremarkable day. At 50x or 100x you do not need to be wrong about the trend to lose the position. You only need to be slightly early.</p>
+
+<h2>Your stop has to come first</h2>
+<p>If the stop sits beyond the liquidation price, it is decoration. The exchange closes the trade before your order is reached, usually takes a fee for doing it, and the whole margin is gone. The last box above turns this around and shows the highest leverage at which your stop still gets there first. Stay well under it. Prices jump, and a stop that is $50 inside liquidation is not much safer than one outside.</p>
+
+<h2>Leverage does not decide how much you lose</h2>
+<p>This confuses almost everyone at the start. If you <a href="us/crypto-position-size-calculator.html">size the position from your stop</a>, then 0.1 BTC with a $1,500 stop loses $150 at 5x and $150 at 25x. Higher leverage only locks up less margin and drags the liquidation price closer. Trouble starts when people choose the margin first, say "₹10,000 at 50x", and find out the size afterwards.</p>
+
+<h2>Why the exchange shows a different number</h2>
+<ul>
+<li>Larger positions carry a higher maintenance margin, so liquidation comes sooner. Look up the rate for your size in the contract details.</li>
+<li>Fees and funding payments come out of the margin.</li>
+<li>In cross margin the rest of your wallet backs the trade. The price is further away, but a bad trade can now take the whole wallet. This calculator is for isolated margin.</li>
+<li>Exchanges normally trigger on the mark price, not the last traded price. A wick on the chart may or may not count.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>How do I move my liquidation price further away?</h3><p>Lower the leverage, close part of the position, or add margin. Adding margin to a losing trade is putting in more money at the worst moment, so decide in advance whether you ever do it.</p>
+<h3>What is a bankruptcy price?</h3><p>The point where the margin would be fully used up. Liquidation happens a little before that, so the exchange has some room to close the trade.</p>
+<h3>Does this work for rupee-margined contracts?</h3><p>Yes, as long as profit and loss is a straight multiple of price. The percentages are the same in any currency. It does not fit coin-margined, or inverse, contracts.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="us/crypto-position-size-calculator.html">Crypto position size calculator</a>: the right quantity for your stop</li><li><a href="losing-streak-probability.html">Losing streak calculator</a>: why small risk matters more with leverage</li><li><a href="how-much-to-risk-per-trade.html">How much to risk per trade</a>: picking the percentage</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. This page is for education and is not investment advice. Markets carry risk of loss. Examples are hypothetical. Charges, margins and contract sizes change, so check the current figures with your broker and the exchange before you trade.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="guides.html">All guides</a> · <a href="position-size-calculator-india.html">Position size</a> · <a href="risk-reward-ratio-explained.html">Risk-reward</a> · <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a> · <a href="trading-journal-india.html">Trading journal</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://razorpay.me/@trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><br>Free tools: <a href="brokerage-calculator.html">Brokerage calculator</a> · <a href="mcx-lot-size.html">MCX lot sizes</a> · <a href="trading-compounding-calculator.html">Compounding calculator</a> · <a href="profit-factor-calculator.html">Profit factor</a> · <a href="break-even-win-rate-calculator.html">Break-even win rate</a> · <a href="stop-loss-calculator.html">Stop-loss calculator</a> · <a href="stock-average-calculator.html">Stock average calculator</a> · <a href="losing-streak-probability.html">Losing streak odds</a> · <a href="trading-journal-excel-template.html">Journal template</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+function usd(n){return "$"+n.toLocaleString("en-US",{maximumFractionDigits:n<10?4:n<1000?2:0})}
+function run(){var d=+$("q_d").value,e=num("q_e"),l=num("q_l"),m=num("q_m")/100,s=num("q_s"),ids=["q_p","q_g","q_o","q_x"];
+ var g=1/l-m;if(!(e>0&&l>=1&&m>=0)||g<=0){ids.forEach(function(i){$(i).textContent="-"});$("q_note").textContent=g<=0?"At this leverage the margin is no bigger than the maintenance margin, so the trade could not be opened.":"";return}
+ var p=e*(1-d*g);$("q_p").textContent=p<=0?"None":usd(p);$("q_g").textContent=(g*100).toFixed(2)+"%";
+ var sd=(e-s)*d/e;if(!(s>0)||sd<=0){$("q_o").textContent="Wrong side of entry";$("q_o").className="neg";$("q_x").textContent="-";$("q_note").textContent="A stop goes below the entry for a long and above it for a short.";return}
+ var ok=sd<g;$("q_o").textContent=ok?"Hit first":"Too far away";$("q_o").className=ok?"pos":"neg";$("q_x").textContent=Math.max(1,Math.floor(1/(sd+m)-1e-9))+"x";
+ $("q_note").textContent=ok?"Your stop is "+(sd*100).toFixed(2)+"% away and liquidation "+(g*100).toFixed(2)+"%. Estimate for isolated margin, before fees and funding.":"You would be liquidated before the stop is reached. Lower the leverage or bring the stop closer."}
+$("q_d").addEventListener("input",function(){var e=num("q_e"),s=num("q_s");if(e>0&&s>0)$("q_s").value=+(2*e-s).toFixed(4);run()});
+["q_e","q_l","q_m","q_s"].forEach(function(i){$(i).addEventListener("input",run)});run();
+})();</script>
+</body>
+</html>

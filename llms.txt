@@ -26,6 +26,12 @@
 - [MCX lot sizes](https://castlingtrader.com/tradingmath/mcx-lot-size.html): lot size and value of a ₹1 move for gold, silver, crude oil, natural gas and metals
 - [Compounding calculator for trading](https://castlingtrader.com/tradingmath/trading-compounding-calculator.html): growth by day or by trade, with losses included
 - [Profit factor calculator](https://castlingtrader.com/tradingmath/profit-factor-calculator.html): formula, what is good, and how sample size misleads
+- [Option profit calculator](https://castlingtrader.com/tradingmath/option-profit-calculator.html): What a call or put makes at expiry, with break-even and a chart
+- [ATR stop loss calculator](https://castlingtrader.com/tradingmath/atr-stop-loss-calculator.html): A stop, a quantity and a trailing level from the ATR
+- [Pivot point calculator](https://castlingtrader.com/tradingmath/pivot-point-calculator.html): Classic, CPR, Fibonacci and Camarilla levels for the next day
+- [Liquidation price calculator](https://castlingtrader.com/tradingmath/liquidation-price-calculator.html): Where a crypto futures trade gets closed, and whether your stop is first
+- [F&O turnover calculator](https://castlingtrader.com/tradingmath/fo-turnover-calculator.html): Turnover for your tax return, the audit limit and loss rules
+- [How much capital is required for option trading](https://castlingtrader.com/tradingmath/capital-for-option-trading.html): minimum and sensible capital for buying and selling options in India
 
 ## Guides for US traders
 - [US guides](https://castlingtrader.com/tradingmath/us/): position sizing and risk guides with US dollar examples
@@ -33,6 +39,7 @@
 - [How much to risk per trade: the 1% rule](https://castlingtrader.com/tradingmath/us/risk-per-trade.html): what losing streaks cost at different risk levels
 - [The pattern day trader rule in 2026](https://castlingtrader.com/tradingmath/us/pattern-day-trader-rule.html): FINRA removed the $25,000 minimum from 4 June 2026, with a broker phase-in to 20 October 2027
 - [Futures position size calculator](https://castlingtrader.com/tradingmath/us/futures-position-size-calculator.html): contracts, point and tick values for ES, NQ, CL, GC and micros
+- [Gold (XAUUSD) and forex lot size calculator](https://castlingtrader.com/tradingmath/us/gold-lot-size-calculator.html): lots from stop and risk, contract sizes and pip confusion
 - [Crypto position size calculator](https://castlingtrader.com/tradingmath/us/crypto-position-size-calculator.html): sizing futures in dollars, leverage and liquidation
 
 ## About

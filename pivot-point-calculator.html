@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pivot Point Calculator: Classic, CPR, Camarilla, Fibonacci</title>
+<meta name="description" content="Work out tomorrow's pivot points for Nifty, Bank Nifty or any stock from today's high, low and close. Classic, CPR, Camarilla and Fibonacci side by side.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/pivot-point-calculator.html">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="Pivot point calculator">
+<meta property="og:description" content="Work out tomorrow's pivot points for Nifty, Bank Nifty or any stock from today's high, low and close. Classic, CPR, Camarilla and Fibonacci side by side.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/pivot-point-calculator.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pivot point calculator", "description": "Work out tomorrow's pivot points for Nifty, Bank Nifty or any stock from today's high, low and close. Classic, CPR, Camarilla and Fibonacci side by side.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/pivot-point-calculator.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-IN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://castlingtrader.com/tradingmath/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Pivot point calculator", "item": "https://castlingtrader.com/tradingmath/pivot-point-calculator.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="Guides"><a href="position-size-calculator-india.html">Position size</a><a href="risk-reward-ratio-explained.html">Risk-reward</a><a href="nse-fno-lot-sizes.html">Lot sizes</a><a href="trading-journal-india.html">Journal</a><a href="guides.html">All guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="guides.html">Guides</a></p>
+<h1>Pivot point calculator</h1>
+<p class="g-lede">Enter the last session's high, low and close. You get classic, Fibonacci and Camarilla levels, plus the CPR band that many Nifty traders mark before the open.</p>
+<div class="g-tool"><h3>Levels for the next session</h3>
+<div class="gt-grid"><label>High<input id="v_h" type="number" min="0" step="0.05" value="25180"></label><label>Low<input id="v_l" type="number" min="0" step="0.05" value="24990"></label><label>Close<input id="v_c" type="number" min="0" step="0.05" value="25130"></label></div>
+<div class="gt-out"><div class="gt-res"><small>Pivot</small><b id="v_p">-</b></div><div class="gt-res"><small>CPR top</small><b id="v_t">-</b></div><div class="gt-res"><small>CPR bottom</small><b id="v_b">-</b></div><div class="gt-res"><small>CPR width</small><b id="v_w">-</b></div></div>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Level</th><th>Classic</th><th>Fibonacci</th><th>Camarilla</th></tr></thead><tbody id="v_tb"></tbody></table></div>
+<p class="g-fine" id="v_note"></p></div>
+
+<h2>Where the numbers come from</h2>
+<div class="g-formula">Pivot = (High + Low + Close) ÷ 3<br>R1 = 2 × Pivot − Low &nbsp; S1 = 2 × Pivot − High<br>R2 = Pivot + (High − Low) &nbsp; S2 = Pivot − (High − Low)</div>
+<p>Take a day where Nifty made a high of 25,180, a low of 24,990 and closed at 25,130. The pivot is 25,100.00. R1 comes to 25,210.00 and S1 to 25,020.00. That is the whole method. It is three prices and some school arithmetic, which is why every charting app gives the same classic levels.</p>
+
+<h2>CPR, the one Indian traders ask about</h2>
+<p>CPR stands for central pivot range. It adds two lines around the pivot:</p>
+<div class="g-formula">One edge = (High + Low) ÷ 2<br>Other edge = 2 × Pivot − first edge</div>
+<p>On the same day that gives 25,085.00 and 25,115.00, a band 30.00 points wide. The band is narrow when the market closed near the middle of its range, and wide when it closed near one end. Traders read a narrow one as a hint that the next day may trend, and a wide one as a hint of a slow, sideways day. Treat it as a hint. Plenty of narrow-CPR days go nowhere.</p>
+
+<h2>How the three sets differ</h2>
+<ul>
+<li><b>Classic</b> levels spread out quickly. R2 and S2 are a full day's range away from the pivot, so they are hit only on strong days.</li>
+<li><b>Fibonacci</b> uses the same pivot with 38.2%, 61.8% and 100% of the range. The first levels sit closer in.</li>
+<li><b>Camarilla</b> is built from the close, not the pivot, and its levels are tight. H3 and L3 are commonly watched for a turn back, and H4 and L4 for a breakout.</li>
+</ul>
+<p>Pick one set and stay with it for a few months. With all of them on the chart there is a line near every price, and you will always find one that "worked".</p>
+
+<h2>Using a level without fooling yourself</h2>
+<p>A pivot level is a place to pay attention. It is not an order to buy or sell. What makes it useful is that it gives you a stop. If you buy a bounce at S1, a move clearly below S1 says you were wrong, and that distance tells you <a href="stop-loss-calculator.html">how many shares or lots to take</a>.</p>
+<p>It is worth testing on your own trades too. Tag every pivot trade in your <a href="trading-journal-india.html">journal</a>, and after fifty of them compare the result with the rest. That will tell you more than any article about which pivot type is best.</p>
+
+<h2>Common questions</h2>
+<h3>Should I use the spot or the futures price for Nifty?</h3><p>Use whichever chart you trade from, and stay consistent. The two sit a few points apart, so mixing them shifts every level.</p>
+<h3>Which close do I take?</h3><p>The official closing price the exchange publishes for the day. It can differ slightly from the last traded price on your screen.</p>
+<h3>Do pivots work for swing trades?</h3><p>Use the last week's or month's high, low and close in place of the day's. The formulas do not change.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="stop-loss-placement-guide.html">Where to place a stop loss</a>: including just beyond a level</li><li><a href="atr-stop-loss-calculator.html">ATR stop loss calculator</a>: a stop based on how much price moves</li><li><a href="risk-reward-ratio-explained.html">Risk reward ratio</a>: check there is room to the next level</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. This page is for education and is not investment advice. Markets carry risk of loss. Examples are hypothetical. Charges, margins and contract sizes change, so check the current figures with your broker and the exchange before you trade.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="guides.html">All guides</a> · <a href="position-size-calculator-india.html">Position size</a> · <a href="risk-reward-ratio-explained.html">Risk-reward</a> · <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a> · <a href="trading-journal-india.html">Trading journal</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://razorpay.me/@trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><br>Free tools: <a href="brokerage-calculator.html">Brokerage calculator</a> · <a href="mcx-lot-size.html">MCX lot sizes</a> · <a href="trading-compounding-calculator.html">Compounding calculator</a> · <a href="profit-factor-calculator.html">Profit factor</a> · <a href="break-even-win-rate-calculator.html">Break-even win rate</a> · <a href="stop-loss-calculator.html">Stop-loss calculator</a> · <a href="stock-average-calculator.html">Stock average calculator</a> · <a href="losing-streak-probability.html">Losing streak odds</a> · <a href="trading-journal-excel-template.html">Journal template</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+function f(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function run(){var H=num("v_h"),L=num("v_l"),C=num("v_c"),tb=$("v_tb");
+ if(!(H>0&&L>0&&C>0&&H>=L&&C<=H&&C>=L)){["v_p","v_t","v_b","v_w"].forEach(function(i){$(i).textContent="-"});tb.innerHTML="";$("v_note").textContent="The high must be the largest number and the low the smallest.";return}
+ var P=(H+L+C)/3,R=H-L,a=(H+L)/2,b=2*P-a,c=function(x){return C+R*1.1/x};$("v_p").textContent=f(P);$("v_t").textContent=f(Math.max(a,b));$("v_b").textContent=f(Math.min(a,b));$("v_w").textContent=f(Math.abs(a-b));
+ var rows=[["R4 / H4",null,null,c(2)],["R3 / H3",H+2*(P-L),P+R,c(4)],["R2 / H2",P+R,P+.618*R,c(6)],["R1 / H1",2*P-L,P+.382*R,c(12)],["Pivot",P,P,null],["S1 / L1",2*P-H,P-.382*R,c(-12)],["S2 / L2",P-R,P-.618*R,c(-6)],["S3 / L3",L-2*(H-P),P-R,c(-4)],["S4 / L4",null,null,c(-2)]];
+ tb.innerHTML=rows.map(function(r){return "<tr><td><b>"+r[0]+"</b></td>"+r.slice(1).map(function(v){return "<td>"+(v===null?"-":f(v))+"</td>"}).join("")+"</tr>"}).join("");$("v_note").textContent="Valid for the session after the one you entered."}
+["v_h","v_l","v_c"].forEach(function(i){$(i).addEventListener("input",run)});run();
+})();</script>
+</body>
+</html>

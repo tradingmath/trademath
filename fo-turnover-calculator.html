@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>F&amp;O Turnover Calculator for Income Tax and Audit</title>
+<meta name="description" content="Paste your F&amp;O trades to get turnover for your tax return, net profit and the audit limits. With an example, ITR form, and how losses are carried forward.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/fo-turnover-calculator.html">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="F&amp;O turnover calculator for income tax">
+<meta property="og:description" content="Paste your F&amp;O trades to get turnover for your tax return, net profit and the audit limits. With an example, ITR form, and how losses are carried forward.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/fo-turnover-calculator.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "F&O turnover calculator for income tax", "description": "Paste your F&O trades to get turnover for your tax return, net profit and the audit limits. With an example, ITR form, and how losses are carried forward.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/fo-turnover-calculator.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-IN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://castlingtrader.com/tradingmath/guides.html"}, {"@type": "ListItem", "position": 3, "name": "F&O turnover calculator for income tax", "item": "https://castlingtrader.com/tradingmath/fo-turnover-calculator.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="Guides"><a href="position-size-calculator-india.html">Position size</a><a href="risk-reward-ratio-explained.html">Risk-reward</a><a href="nse-fno-lot-sizes.html">Lot sizes</a><a href="trading-journal-india.html">Journal</a><a href="guides.html">All guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="guides.html">Guides</a></p>
+<h1>F&amp;O turnover calculator for income tax</h1>
+<p class="g-lede">Turnover for tax has nothing to do with the crores your contract note shows. It is the total of your profits and losses with the minus signs ignored. Paste your trades and this adds them up.</p>
+<div class="g-tool"><h3>Add up your trades</h3>
+<label>Profit or loss of each closed trade, one per line. Use a minus sign for losses.<textarea id="t_x" rows="8" style="background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:10px;font:14px var(--mono);width:100%;resize:vertical">12500
+-8200
+4300
+-15750
+22100
+-6400</textarea></label>
+<div class="gt-out"><div class="gt-res"><small>Turnover for tax</small><b id="t_t">-</b></div><div class="gt-res"><small>Net profit or loss</small><b id="t_n">-</b></div><div class="gt-res"><small>Profits</small><b id="t_w">-</b></div><div class="gt-res"><small>Losses</small><b id="t_l">-</b></div><div class="gt-res"><small>Trades counted</small><b id="t_c">-</b></div></div>
+<p class="g-fine" id="t_note" style="margin-top:10px"></p>
+<p class="g-fine">Nothing you paste leaves your browser.</p></div>
+
+<h2>What counts as turnover</h2>
+<p>The Income-tax Act does not spell it out. Accountants follow the ICAI Guidance Note on Tax Audit, which says to add up the profits and the losses on closed trades as positive numbers.</p>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Trade</th><th>Result</th><th>Counts as</th></tr></thead><tbody>
+<tr><td>Nifty futures</td><td>+₹12,500</td><td>₹12,500</td></tr>
+<tr><td>Bank Nifty call</td><td>−₹8,200</td><td>₹8,200</td></tr>
+<tr><td>Reliance futures</td><td>+₹4,300</td><td>₹4,300</td></tr>
+<tr><td><b>Total</b></td><td><b>+₹8,600</b></td><td><b>₹25,000</b></td></tr>
+</tbody></table></div>
+<p>You made ₹8,600, but your turnover is ₹25,000. Someone who trades a lot and ends the year flat can still have a large figure here.</p>
+<p>Option sellers often ask whether the premium they received is added on top. The note includes it only if it is not already part of the profit or loss you have counted. Broker tax reports normally work from net profit per trade, so adding it again would double it.</p>
+<p>A position still open on 31 March is counted in the year you close it.</p>
+
+<h2>When does an audit come in?</h2>
+<p>The figure most people quote is <b>₹10 crore</b> of turnover, which applies when almost everything goes through the bank. Exchange trades do, so that is the limit for a typical F&amp;O trader. With significant cash dealings it is ₹1 crore.</p>
+<p>There is a second route that catches smaller accounts. It involves the presumptive scheme, where you declare 6% of turnover as profit. If you used that scheme earlier and then report less than 6%, or a loss, an audit can be required even at low turnover. How it applies depends on your past returns and your total income. This is the point to pay a chartered accountant for an hour, and not to trust a web page, including this one.</p>
+
+<h2>How F&amp;O income is taxed</h2>
+<p>It is business income, even if you have a job and trade on the side. The law calls it non-speculative. The profit after expenses is added to your other income and taxed at your slab rate. The lower capital gains rates that apply to delivery shares do not apply here.</p>
+<p>Intraday share trading is a different bucket called speculative income. Keep the two apart, because the loss rules are not the same:</p>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th></th><th>F&amp;O</th><th>Intraday shares</th></tr></thead><tbody>
+<tr><td>Type</td><td>Non-speculative business</td><td>Speculative business</td></tr>
+<tr><td>Loss can reduce, same year</td><td>Most other income, but not salary</td><td>Only other speculative profit</td></tr>
+<tr><td>Loss carried forward</td><td>8 years, against business income</td><td>4 years, against speculative profit</td></tr>
+<tr><td>Turnover</td><td>Profits + losses, signs ignored</td><td>Same method</td></tr>
+</tbody></table></div>
+<p>One condition catches people every year. The loss is carried forward only if the return is filed by the due date. File late and it is normally lost, however real it was.</p>
+
+<h2>Expenses you can claim</h2>
+<p>Costs that are genuinely for trading come off the profit: brokerage, exchange charges, GST on them, your charting subscription, an accountant's fee, and a fair share of internet and phone bills. Keep the invoices. If you want to see how much of your profit went in charges on each trade, use the <a href="brokerage-calculator.html">brokerage calculator</a>.</p>
+
+<h2>Which form</h2>
+<p>ITR-3 for most people with F&amp;O trades. ITR-1 and ITR-2 have no place for business income, so filing one of those with F&amp;O in your account can bring a defective return notice. From 1 April 2026 the Income-tax Act, 2025 replaced the 1961 one. The section numbers changed, but the way F&amp;O is classified did not.</p>
+
+<h2>Common questions</h2>
+<h3>I made a loss. Do I still have to report it?</h3><p>Yes. The exchange reports your trades to the tax department, and reporting the loss is also the only way to use it against future profits.</p>
+<h3>Is turnover counted trade by trade or by stock?</h3><p>This page adds up whatever you paste. Trade by trade gives the higher, more cautious figure, because wins and losses in the same contract do not cancel. Ask your accountant which one your return should use.</p>
+<h3>Where do I find my trade list?</h3><p>Every broker has a tax profit and loss report for the financial year, usually as an Excel download. Copy the profit column and paste it above.</p>
+<p class="g-fine">General information as of 23 December 2026, for individuals resident in India. It is not tax advice. Sources: <a href="https://upstox.com/news/personal-finance/tax/income-tax-act-2025-f-and-o-taxation-turnover-calculation-loss-set-off-and-carry-forward-explained/article-200609/" rel="noopener">Upstox on the 2025 Act</a> and <a href="https://groww.in/blog/how-traders-are-taxed-in-india" rel="noopener">Groww's guide for traders</a>.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="trading-journal-excel-template.html">Free trading journal template</a>: keep the list ready before March</li><li><a href="brokerage-calculator.html">Brokerage calculator</a>: the charges you can claim</li><li><a href="profit-factor-calculator.html">Profit factor calculator</a>: the same two totals, used to judge your trading</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. This page is for education and is not investment advice. Markets carry risk of loss. Examples are hypothetical. Charges, margins and contract sizes change, so check the current figures with your broker and the exchange before you trade.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="guides.html">All guides</a> · <a href="position-size-calculator-india.html">Position size</a> · <a href="risk-reward-ratio-explained.html">Risk-reward</a> · <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a> · <a href="trading-journal-india.html">Trading journal</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://razorpay.me/@trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><br>Free tools: <a href="brokerage-calculator.html">Brokerage calculator</a> · <a href="mcx-lot-size.html">MCX lot sizes</a> · <a href="trading-compounding-calculator.html">Compounding calculator</a> · <a href="profit-factor-calculator.html">Profit factor</a> · <a href="break-even-win-rate-calculator.html">Break-even win rate</a> · <a href="stop-loss-calculator.html">Stop-loss calculator</a> · <a href="stock-average-calculator.html">Stock average calculator</a> · <a href="losing-streak-probability.html">Losing streak odds</a> · <a href="trading-journal-excel-template.html">Journal template</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+function inr(n,d){d=d||0;return (n<0?"\u2212":"")+"\u20b9"+Math.abs(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function run(){var v=$("t_x").value.split(/[\n;\t]+/).map(function(s){s=s.replace(/[\u20b9,\s]/g,"").replace(/[\u2212\u2013]/g,"-");if(/^\(.*\)$/.test(s))s="-"+s.slice(1,-1);return s}).filter(Boolean),ok=v.filter(function(s){return isFinite(s)}).map(Number),w=0,l=0;
+ ok.forEach(function(n){n>0?w+=n:l-=n});var t=w+l,n=w-l;$("t_t").textContent=inr(t);$("t_n").textContent=inr(n);$("t_n").className=n>=0?"pos":"neg";$("t_w").textContent=inr(w);$("t_l").textContent=inr(l);$("t_c").textContent=ok.length;
+ var bad=v.length-ok.length;$("t_note").textContent=(bad?bad+" line"+(bad>1?"s were":" was")+" skipped because it is not a number. ":"")+(t>1e8?"Above \u20b910 crore: plan for a tax audit.":t>0?"That is "+(t/1e8*100).toFixed(t<1e6?3:1)+"% of the \u20b910 crore audit limit.":"")}
+$("t_x").addEventListener("input",run);run();
+})();</script>
+</body>
+</html>
