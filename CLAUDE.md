@@ -212,3 +212,9 @@ git push origin main
 ## Country, currency and US pages
 - `region.js` (loaded first) sets `window.TM_REGION` from Settings (`country`, `currency`). India is the default and is never changed for existing users; a brand-new visitor outside India gets a first guess from the browser timezone. `TM_REGION.india` = the country (markets, wording, SEBI text), `TM_REGION.inr` = the currency (symbol, lakh/crore grouping). Outside India a MutationObserver swaps the rupee sign and Indian wording, and CSS under `html[data-country]:not([data-country="IN"])` hides F&O, MIS and NSE-only controls.
 - `us/` holds the US guides (`/us/`, position size, risk per trade, PDT rule, crypto). They use `/`-rooted asset links, `lang="en-US"`, hreflang pairs with the India pages, and their own US-appropriate disclaimer (no SEBI text). `tools/stamp_assets.py` stamps `us/*.html` too. Keep the PDT and margin wording hedged ("rules change, check FINRA and your broker").
+
+## Look and layout (Dec 2026 refresh)
+- Default palette is **navy** (Private Bank Navy, approved by the user). `--gold` is only for the position-size tile. The old default key `gold` is read as `navy`; the gold accent is now the key `amber`.
+- Page switch (`.tabs`) sits inside the header; at 760px and below it is a fixed bottom bar. Do not put `transform`, `filter` or `backdrop-filter` on `.header`: that would break the fixed bar.
+- Calculator: `.calc-left` = inputs, `.calc-right` = results, targets, today. At 1000px and below both columns become `display:contents` and `order` puts results above inputs (the pop-out window uses the same order).
+- Motion is CSS or `element.animate` only, opacity/transform, about 250 ms or less, none on first load, and off with `prefers-reduced-motion`. No animation libraries.

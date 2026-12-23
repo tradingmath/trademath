@@ -98,8 +98,8 @@
     const m = $("onbModal"); if (m) m.remove(); onbOpen = false;
     if (markDone) maybeOfferTour();
   }
-  const LOOKS = { gold: "Gold", vermilion: "Vermilion", emerald: "Emerald", tangerine: "Tangerine" };   // four to pick from at sign-up; Settings has the full list
-  function curLook() { const s = S(); return { dark: s.darkMode !== false, accent: ACCENT_NAMES.includes(s.accentColor) ? s.accentColor : "gold", base: BASE_THEMES.includes(s.baseTheme) ? s.baseTheme : "midnight" }; }
+  const LOOKS = { navy: "Navy", amber: "Gold", vermilion: "Vermilion", emerald: "Emerald", tangerine: "Tangerine" };   // a few to pick from at sign-up; Settings has the full list
+  function curLook() { const s = S(); return { dark: s.darkMode !== false, accent: ACCENT_NAMES.includes(s.accentColor) ? s.accentColor : "navy", base: BASE_THEMES.includes(s.baseTheme) ? s.baseTheme : "midnight" }; }
   function applyLook(l) { saveSetting("darkMode", l.dark); saveSetting("accentColor", l.accent); saveSetting("baseTheme", l.base); applyDarkToggle(l.dark); if (window.populateForm) populateForm(); }
   function restoreLook() { if (onb && onb.look0 && JSON.stringify(onb.look) !== JSON.stringify(onb.look0)) { onb.look = onb.look0; applyLook(onb.look0); } }
   const chip = (k, label, on) => `<button type="button" class="chip${on ? " on" : ""}" data-k="${k}" aria-pressed="${on}">${label}</button>`;
@@ -296,7 +296,7 @@
     if (!b) {
       b = document.createElement("div"); b.id = "demoBar"; b.className = "demo-bar";
       b.innerHTML = '<span><b>Demo data</b> The sample trades here are not yours and are never saved to your account.</span><button type="button" id="demo_clear">Clear demo data</button>';
-      const tabs = document.querySelector(".tabs"); tabs.parentNode.insertBefore(b, tabs);
+      document.querySelector(".header").after(b);
       $("demo_clear").onclick = clearDemo;
     }
   }

@@ -3,14 +3,14 @@
    The Settings page is STAGED: its controls only edit a draft. Nothing is saved or applied until the user
    presses "Save changes" and confirms. getAppSettings() always returns what is actually saved. */
 
-const ACCENT_NAMES = ["gold", "blue", "purple", "monochrome", "vermilion", "emerald", "tangerine"];   // the colours that are offered
+const ACCENT_NAMES = ["navy", "amber", "blue", "purple", "monochrome", "vermilion", "emerald", "tangerine"];   // the colours that are offered
 const BASE_THEMES  = ["midnight", "oled"];
 function getAppSettings() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem("tm_settings") || "{}"); } catch(e) {}
   if (!s || typeof s !== "object" || Array.isArray(s)) s = {};
   // A colour or theme saved by an older version that is no longer offered falls back to the default.
-  if (s.accentColor && !ACCENT_NAMES.includes(s.accentColor)) s.accentColor = "gold";
+  if (s.accentColor && !ACCENT_NAMES.includes(s.accentColor)) s.accentColor = "navy";   // "gold" was the old default, so it becomes the new one; gold itself is now "amber"
   if (s.baseTheme && !BASE_THEMES.includes(s.baseTheme)) s.baseTheme = "midnight";
   return s;
 }
@@ -35,7 +35,7 @@ function saveChecklistItems(items) {
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ── draft state for controls that are not plain inputs ── */
-let draftBase = "midnight", draftAccent = "gold", draftChecklist = [], draftStrategies = [], draftRR = [2, 3, 5];
+let draftBase = "midnight", draftAccent = "navy", draftChecklist = [], draftStrategies = [], draftRR = [2, 3, 5];
 const RR_PRESETS = [1, 1.5, 2, 3, 5], RR_MAX = 5;
 const rrParse = v => { const a = [...new Set(String(v == null ? "" : v).split(",").map(Number).filter(n => n >= 0.1 && n <= 50))].sort((x, y) => x - y).slice(0, RR_MAX); return a.length ? a : [2, 3, 5]; };
 const BASE_NAMES  = { midnight: "Midnight", oled: "OLED Black" };
@@ -49,7 +49,7 @@ const rupees      = v => "₹" + Number(v).toLocaleString("en-IN");
 const SETTINGS_FIELDS = [
   { scope: "settings", key: "darkMode",    label: "Dark mode",           fb: true,       get: () => $("tog_dark").checked,                 set: v => { $("tog_dark").checked = v; }, fmt: onOff },
   { scope: "settings", key: "baseTheme",   label: "Dark terminal theme", fb: "midnight", get: () => draftBase,                              set: v => { draftBase = v; },            fmt: v => BASE_NAMES[v] || v },
-  { scope: "settings", key: "accentColor", label: "Accent colour",       fb: "gold",     get: () => draftAccent,                            set: v => { draftAccent = v; },          fmt: paletteName },
+  { scope: "settings", key: "accentColor", label: "Accent colour",       fb: "navy",     get: () => draftAccent,                            set: v => { draftAccent = v; },          fmt: paletteName },
   { scope: "settings", key: "quickLog",    label: "One-click quick log", fb: true,       get: () => $("tog_quick_log").checked,            set: v => { $("tog_quick_log").checked = v; }, fmt: onOff },
   { scope: "settings", key: "strategies", label: "My strategies", fb: "",             get: () => draftStrategies.join("|"),            set: v => { draftStrategies = v ? String(v).split("|").filter(Boolean) : []; renderStrategySettings(); }, fmt: v => (v ? v.split("|").length : 0) + " strateg" + ((v ? v.split("|").length : 0) === 1 ? "y" : "ies") },
   { scope: "settings", key: "rrRows",     label: "Risk-reward rows",    fb: "2,3,5",    get: () => draftRR.join(","),                     set: v => { draftRR = rrParse(v); renderRRSettings(); }, fmt: v => String(v).split(",").map(x => "1:" + x).join(", ") },
@@ -336,6 +336,7 @@ function setRobots(tab) {                  // only the home page is for search e
 }
 function switchTab(tab, sub) {
   sub = sub || "";
+  document.documentElement.classList.add("tm-nav");   // from the first page change on, pages ease in (never on first load)
   showRoute(tab, sub);                       // synchronous, so callers can act on the new page straight away
   const addr = addressFor(tab, sub);
   if (PATH_MODE) { if (location.pathname + location.search !== addr) history.pushState(null, "", addr); }
@@ -422,9 +423,12 @@ function setLevel(level, init) {
   document.querySelectorAll(".lvl-item").forEach(b => b.addEventListener("click", () => { setLevel(b.dataset.ui); setOpen(false); btn.focus(); }));
 })();
 
+const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /* ══════════════ THEME & PALETTES ══════════════ */
 const ACCENT_COLORS = {
-  gold:       { dark:"#ffb400", light:"#a86e00", dim:"rgba(255,180,0,.14)", solid:"#ffb400" },
+  navy:       { dark:"#8fb8e8", light:"#1f5a99", dim:"rgba(96,152,214,.15)", solid:"#2f6cae", solidLight:"#173f6d" },
+  amber:      { dark:"#ffb400", light:"#a86e00", dim:"rgba(255,180,0,.14)", solid:"#ffb400" },
   blue:       { dark:"#3b82f6", light:"#2563eb", dim:"rgba(59,130,246,.15)", solid:"#2563eb" },
   purple:     { dark:"#8b5cf6", light:"#7c3aed", dim:"rgba(139,92,246,.15)", solid:"#7c3aed" },
   monochrome: { dark:"#94a3b8", light:"#475569", dim:"rgba(148,163,184,.15)" },
@@ -443,10 +447,10 @@ function bestOn(hex) {
 }
 
 function applyAccent(name) {
-  const c = ACCENT_COLORS[name] || ACCENT_COLORS.gold;
+  const c = ACCENT_COLORS[name] || ACCENT_COLORS.navy;
   const isDark = document.documentElement.dataset.theme !== "light";
   const val = isDark ? c.dark : c.light;
-  const solid = c.solid || val;
+  const solid = (!isDark && c.solidLight) || c.solid || val;
   const html = document.documentElement;
   if (c.skin) html.dataset.skin = c.skin; else delete html.dataset.skin;
   const bw = document.getElementById("base_theme_wrap"); if (bw) bw.dataset.skin = c.skin ? "1" : "";
@@ -466,28 +470,32 @@ function applyBaseTheme(base) {
   }
 }
 
+const ICON_SUN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg>', ICON_MOON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>';
 function applyDarkToggle(dark) {
   const r = document.documentElement;
   const baseWrap = $("base_theme_wrap");
   if (dark) {
     r.dataset.theme = "dark";
-    $("themeBtn").textContent = "☀"; $("themeBtn").title = "Switch to light mode";
+    $("themeBtn").innerHTML = ICON_SUN; $("themeBtn").title = "Switch to light mode";
     if (baseWrap) baseWrap.style.display = "";
   } else {
     r.dataset.theme = "light";
-    $("themeBtn").textContent = "☾"; $("themeBtn").title = "Switch to dark mode";
+    $("themeBtn").innerHTML = ICON_MOON; $("themeBtn").title = "Switch to dark mode";
     if (baseWrap) baseWrap.style.display = "none";
   }
   const s = getAppSettings();
   applyBaseTheme(s.baseTheme || "midnight");
-  applyAccent(s.accentColor || "gold");
+  applyAccent(s.accentColor || "navy");
+  const tc = document.querySelector('meta[name="theme-color"]');   // the phone's status bar matches the header
+  if (tc) tc.content = getComputedStyle(r).getPropertyValue("--surface").trim() || tc.content;
 }
 
 // Header theme button (quick toggle)
 $("themeBtn").addEventListener("click", () => {
   const isLight = document.documentElement.dataset.theme === "light";
   const goDark  = isLight;
-  applyDarkToggle(goDark);
+  if (document.startViewTransition && !lessMotion()) document.startViewTransition(() => applyDarkToggle(goDark));   // a soft cross-fade
+  else applyDarkToggle(goDark);
   const s = getAppSettings(); s.darkMode = goDark;
   tmSet("tm_settings", s);
   const togEl = $("tog_dark");
@@ -509,14 +517,14 @@ if (new URLSearchParams(location.search).get("popout") === "1") {
   const style = document.createElement("style");
   style.textContent = `
     #popBtn,#themeBtn,.support-btn{display:none!important}
-    .tabs,#tab-journal,#tab-settings,#rep_body,.calc-right,.note,#daily_banner,#r_empty,.fee-section,.cry-note,.lot-hint,.kbd-hint,.p-title,#tab-calc hr,.proj-hint,.tile-sub,#lev_info_badge,#tgt_empty{display:none!important}
+    .tabs,#tab-journal,#tab-settings,#rep_body,.today-panel,.note,#daily_banner,#r_empty,.fee-section,.cry-note,.lot-hint,.kbd-hint,.p-title,#tab-calc hr,.proj-hint,.tile-sub,#lev_info_badge,#tgt_empty{display:none!important}
     /* a really compact calculator: small type, tight gaps, results and inputs close together */
-    body{padding:0 8px 8px;font-size:12px}
+    body{--gut:8px;padding:0 8px 8px;font-size:12px}
     .header{padding:6px 0;gap:4px;margin-bottom:6px}
     .logo{font-size:14px}.logo em{display:none}.logo img{width:18px;height:18px;margin-right:5px!important}
     .hdr-right{gap:4px}.hdr-right .theme-btn{padding:4px 7px;font-size:12px}
-    #lvl_label,.lvl-caret{display:none}
-    .calc-layout{display:block}
+    .calc-layout{display:flex;flex-direction:column;gap:6px;padding-top:0}.calc-left,.calc-right{display:contents}
+    .tiles .tile.hi{grid-column:auto;display:block}.tiles .tile.hi .tile-val{font-size:15px}
     .sym-wrap{margin-bottom:6px}
     .sym-input-wrap input{padding:6px 10px;font-size:12px}
     .tiles{grid-template-columns:1fr 1fr;gap:5px;margin:0 0 6px}
@@ -561,6 +569,18 @@ restoreCalcInputs();                                  // the last numbers you ty
 applyMarkets();                                      // hide markets the user turned off
 { const r = parseRoute(); showRoute(r.tab, r.sub); }   // open the page named in the link
 document.documentElement.classList.remove("tm-boot");   // everything is set up: show the page
+
+/* When an answer changes, it fades in gently so the eye catches it. Runs on the browser's own animation engine: no library, no layout work. */
+if (!lessMotion() && Element.prototype.animate) {
+  ["t0val", "t1val", "t2val", "t_profit_val"].forEach(id => {
+    const el = $(id); let last = el.textContent;
+    new MutationObserver(() => {
+      if (el.textContent === last) return;
+      last = el.textContent;
+      el.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+}
 
 /* ══════════════ KEYBOARD ══════════════
    Ctrl+Enter (Cmd+Enter on a Mac) logs the trade from any calculator box. Plain Enter is left alone so a stray Enter

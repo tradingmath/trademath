@@ -6,7 +6,7 @@
 <title>Position Size Calculator &amp; Trade Journal for Indian Traders | TradingMath</title>
 <meta name="description" content="Free position size calculator and trade journal for Indian traders. Risk-based quantity, stop-loss and targets, NSE F&amp;O lots, charges and reports. No sign-up needed.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#050a1c">
+<meta name="theme-color" content="#131d2c">
 <link rel="canonical" href="https://castlingtrader.com/tradingmath/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=140c3a0f">
 <link rel="icon" href="logo-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=076c47f5">
+<link rel="stylesheet" href="styles.css?v=39702bf4">
 <script>
 /* Runs before the page paints: apply the saved theme and level now, and keep the page hidden until the app has
    finished setting itself up, so nothing flashes dark, then light, or jumps between modes. */
@@ -48,8 +48,13 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
 
 <header class="header">
   <h1 class="logo"><img src="logo-icon.svg" alt="" width="24" height="24" style="vertical-align:-6px;margin-right:8px">TradingMath <em>/ Calculator + Journal</em></h1>
+  <nav class="tabs" aria-label="Pages">
+    <button class="tab-btn active" data-tab="calc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 7.5h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>Calculator</span></button>
+    <button class="tab-btn" data-tab="journal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM5 18.5A1.5 1.5 0 0 1 6.500 17H19M9 7.500h6"/></svg><span>Journal</span></button>
+    <button class="tab-btn" data-tab="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></button>
+  </nav>
   <div class="hdr-right">
-    <a class="theme-btn support-btn" href="https://razorpay.me/@trademath" target="_blank" rel="noopener" title="Support TradingMath with a voluntary donation"><span class="sup-heart" aria-hidden="true">❤️</span> <span class="sup-txt">Support Us</span></a>
+    <a class="theme-btn support-btn" href="https://razorpay.me/@trademath" target="_blank" rel="noopener" title="Support TradingMath with a voluntary donation"><span class="sup-heart" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></span> <span class="sup-txt">Support Us</span></a>
     <div class="lvl-wrap" id="lvl_wrap">
       <button class="theme-btn lvl-btn" id="lvl_btn" type="button" aria-haspopup="menu" aria-expanded="false" title="Choose how much of the app you see">
         <span aria-hidden="true" id="lvl_icon">📈</span> <span id="lvl_label">Trader</span> <span class="lvl-caret" aria-hidden="true">▾</span>
@@ -63,7 +68,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
     </div>
     <div class="alert-wrap" id="alert_wrap">
       <button class="theme-btn alert-btn" id="alert_btn" type="button" aria-haspopup="true" aria-expanded="false" title="Interval beep: reminds you to check the chart">
-        <span aria-hidden="true">🔔</span> <span id="alert_label"></span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7zM10 20.500h4"/></svg> <span id="alert_label"></span>
       </button>
       <div class="alert-pop" id="alert_pop" hidden>
         <div class="alert-pop-title">Interval beep</div>
@@ -85,8 +90,8 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         <button type="button" class="alert-link" id="alert_more">⚙ Sound, timing &amp; volume settings</button>
       </div>
     </div>
-    <button class="theme-btn icon-btn" id="popBtn" type="button" title="Pop out: open a compact calculator in a small window" aria-label="Pop out">⧉</button>
-    <button class="theme-btn icon-btn" id="themeBtn" type="button" title="Switch to light mode" aria-label="Switch theme">☀</button>
+    <button class="theme-btn icon-btn" id="popBtn" type="button" title="Pop out: open a compact calculator in a small window" aria-label="Pop out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-8 8M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg></button>
+    <button class="theme-btn icon-btn" id="themeBtn" type="button" title="Switch to light mode" aria-label="Switch theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
     <div class="acct-wrap" id="acct_wrap">
       <button class="theme-btn acct-signin" id="acctBtn" type="button" hidden>Sign in</button>
       <button class="avatar-btn" id="avatarBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="Your account" hidden><span id="avatarLetter">?</span></button>
@@ -101,11 +106,6 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
   </div>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn active" data-tab="calc">📐 Calc</button>
-  <button class="tab-btn" data-tab="journal">📒 Journal</button>
-  <button class="tab-btn" data-tab="settings">⚙ Settings</button>
-</div>
 
 <!-- ══ TAB: CALCULATOR ══ -->
 <div id="tab-calc">
@@ -132,36 +132,8 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         </div>
       </div>
 
-      <!-- Results tiles -->
-      <div id="r_empty" class="r-empty"><strong>Enter entry &amp; stop-loss below</strong>Results appear here instantly</div>
-      <div id="r_content" hidden>
-        <div id="r_warn" class="warn-box" hidden></div>
-        <div class="tiles">
-          <div class="tile hi">
-            <div class="tile-lbl" id="t0lbl">Position (Shares)</div>
-            <div class="tile-val" id="t0val">—</div>
-            <div class="tile-sub" id="t0sub"></div>
-          </div>
-          <div class="tile">
-            <div class="tile-lbl">Margin Required</div>
-            <div class="tile-val" id="t1val">—</div>
-            <div class="tile-sub" id="t1sub"></div>
-          </div>
-          <div class="tile">
-            <div class="tile-lbl">Max Risk</div>
-            <div class="tile-val td-neg" id="t2val">—</div>
-            <div class="tile-sub" id="t2sub"></div>
-          </div>
-          <div class="tile">
-            <div class="tile-lbl" id="t_profit_lbl">Profit (1:2)</div>
-            <div class="tile-val td-pos" id="t_profit_val">—</div>
-            <div class="tile-sub" id="t_profit_sub"></div>
-          </div>
-        </div>
-      </div>
-
       <!-- Trade setup -->
-      <div class="panel" style="margin-top:14px">
+      <div class="panel setup-panel">
         <div class="p-title">Trade Setup</div>
         <div class="field-row">
           <div class="field">
@@ -268,8 +240,44 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         <button class="btn btn-primary" id="logTradeBtn" title="Shortcut: Ctrl+Enter" style="width:100%;padding:10px 14px;font-size:14px;font-weight:600">+ Log This Trade to Journal <span class="kbd-hint">Ctrl+Enter</span></button>
       </div>
 
+      <p class="note">For position sizing only — not investment advice. Verify margin with your broker.</p>
+    </div>
+
+    <!-- RIGHT: the answer, the targets, then today's trades -->
+    <div class="calc-right">
+
+      <!-- Results tiles -->
+      <div class="results">
+      <div id="r_empty" class="r-empty"><strong>Enter your entry and stop-loss</strong>Results appear here instantly</div>
+      <div id="r_content" hidden>
+        <div id="r_warn" class="warn-box" hidden></div>
+        <div class="tiles">
+          <div class="tile hi">
+            <div class="tile-lbl" id="t0lbl">Position (Shares)</div>
+            <div class="tile-val" id="t0val">—</div>
+            <div class="tile-sub" id="t0sub"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-lbl">Margin Required</div>
+            <div class="tile-val" id="t1val">—</div>
+            <div class="tile-sub" id="t1sub"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-lbl">Max Risk</div>
+            <div class="tile-val td-neg" id="t2val">—</div>
+            <div class="tile-sub" id="t2sub"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-lbl" id="t_profit_lbl">Profit (1:2)</div>
+            <div class="tile-val td-pos" id="t_profit_val">—</div>
+            <div class="tile-sub" id="t_profit_sub"></div>
+          </div>
+        </div>
+      </div>
+      </div>
+
       <!-- R:R Targets -->
-      <div class="panel" style="margin-top:14px" data-level="trader">
+      <div class="panel tgt-panel" data-level="trader">
         <div class="p-title">Risk : Reward Targets</div>
         <div id="tgt_empty" style="color:var(--fg3);font-size:13px;text-align:center;padding:24px 0">Enter values to see targets</div>
         <div id="tgt_wrap" hidden>
@@ -283,23 +291,20 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         </div>
         <div class="fee-section" id="fee_section" data-level="pro" style="margin-top:10px">
           <button class="fee-toggle" id="fee_toggle_btn">
-            <span>📋 Charges Breakdown (1:2 trade)</span>
+            <span>Charges Breakdown (1:2 trade)</span>
             <span class="fee-arrow">▼</span>
           </button>
           <div class="fee-body" id="fee_breakdown_body"></div>
         </div>
       </div>
-      <p class="note">For position sizing only — not investment advice. Verify margin with your broker.</p>
-    </div>
-
-    <!-- RIGHT: today's trades -->
-    <div class="calc-right panel">
+      <div class="panel today-panel">
       <div class="p-title" style="display:flex;align-items:center;justify-content:space-between">
         Today's Trades
         <span id="today_date" style="font-size:11px;color:var(--fg3);font-weight:400"></span>
       </div>
       <div id="today_list"></div>
       <div id="today_empty" class="empty-mini" style="display:none"><div class="es-ico" aria-hidden="true">🗒️</div><div><b>No trades yet today</b><span>Trades you log will appear here, with today's profit and loss.</span></div></div>
+      </div>
     </div>
 
   </div>
@@ -311,8 +316,8 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
     <div class="jnl-top">
       <div class="jnl-title">Trade Journal</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-ghost btn-sm" id="projBtn" title="Fill the Planner with your own closed trades (win rate, average win and loss, trades per day)">🎯 Planner</button>
-        <button class="btn btn-ghost btn-sm" id="exportBtn" title="Download the trades in the table below as a spreadsheet file (CSV)">⬇ Export</button>
+        <button class="btn btn-ghost btn-sm" id="projBtn" title="Fill the Planner with your own closed trades (win rate, average win and loss, trades per day)">Planner</button>
+        <button class="btn btn-ghost btn-sm" id="exportBtn" title="Download the trades in the table below as a spreadsheet file (CSV)">Export</button>
         <button class="btn btn-primary btn-sm" id="showAddBtn">+ Add Trade</button>
       </div>
     </div>
@@ -495,11 +500,15 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
     <!-- Accent Color Palette -->
     <div style="margin-top:16px">
       <div style="font-size:12px;color:var(--fg2);font-weight:500;margin-bottom:4px">Accent Color Palette</div>
-      <div style="font-size:11px;color:var(--fg3);margin-bottom:10px;line-height:1.5">Default is the channel gold, matching the videos. Blue is a calmer option that stays out of the way of the green and red you read profit and loss by.</div>
+      <div style="font-size:11px;color:var(--fg3);margin-bottom:10px;line-height:1.5">Default is navy, which stays out of the way of the green and red you read profit and loss by.</div>
       <div class="palette-grid">
-        <div class="palette-card active" data-color="gold">
+        <div class="palette-card active" data-color="navy">
+          <span class="palette-dot" style="background:#2f6cae"></span>
+          <span class="palette-name">Navy · default</span>
+        </div>
+        <div class="palette-card" data-color="amber">
           <span class="palette-dot" style="background:#ffb400"></span>
-          <span class="palette-name">Gold · default</span>
+          <span class="palette-name">Gold</span>
         </div>
         <div class="palette-card" data-color="blue">
           <span class="palette-dot" style="background:#3b82f6"></span>
@@ -972,12 +981,12 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
 <nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav>
 <script src="region.js?v=696fbc99"></script>
 <script src="calc.js?v=f1e9565a"></script>
-<script src="journal.js?v=ef279a4e"></script>
+<script src="journal.js?v=1e69ce35"></script>
 <script src="projection.js?v=e7c41266"></script>
 <script src="alerts.js?v=510a8f50"></script>
-<script src="app.js?v=2a0e06bd"></script>
+<script src="app.js?v=7c7f43bc"></script>
 <script src="cloud.js?v=88d967a7"></script>
-<script src="profile.js?v=5b01402a"></script>
+<script src="profile.js?v=710d99cd"></script>
 
 </body>
 </html>

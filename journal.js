@@ -416,6 +416,8 @@ function quickLogTrade() {
   trades.push(t);
   saveTrades();
   renderTodayTrades();
+  { const row = document.querySelector('.today-trade[data-id="' + t.id + '"]');      // the new trade slides in, so you see where it went
+    if (row && row.animate && !lessMotion()) row.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
   if (typeof renderDailyBanner === "function") renderDailyBanner();
   
   showToast(`✓ Logged: ${symLabel ? symLabel + " · " : ""}${t.dir === "LONG" ? "▲ LONG" : "▼ SHORT"} ${lc.units} ${unitWord} @ ${pxs(t, t.entry)}`);
@@ -831,7 +833,7 @@ function renderCalendar() {
       const pnl     = dayPnl[dateStr];
       const cls     = pnl === undefined ? "cal-day" : pnl > 0 ? "cal-day win" : "cal-day loss";
       const todayCls = dateStr === today ? " today-dot" : "";
-      cells.push(`<div class="${cls}${todayCls}" title="${dateStr}${pnl!==undefined?" · "+fmtINR(pnl):""}">${d}</div>`);
+      cells.push(`<div class="${cls}${todayCls}"${pnl!==undefined?` data-p="${fmtINR(pnl).replace(/\.00$/, "")}"`:""} title="${dateStr}${pnl!==undefined?" · "+fmtINR(pnl):""}">${d}</div>`);
     }
     const pnlStr = tradingDays
       ? `<span class="${moPnl>=0?"td-pos":"td-neg"}">${fmtINR(moPnl)}</span> · ${tradingDays} day${tradingDays!==1?"s":""}`
@@ -858,7 +860,7 @@ function renderCalendar() {
     }).join("");
   }
 
-  wrap.innerHTML = `<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3);margin-bottom:10px">Monthly Performance</div>${html}`;
+  wrap.innerHTML = `<div class="p-title" style="margin-bottom:10px">Monthly performance</div>${html}`;
 }
 
 /* ══════════════ TOGGLE FUNCTIONS (called from HTML onclick) ══════════════ */
