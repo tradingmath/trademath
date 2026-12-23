@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brokerage Calculator: Intraday, Delivery, F&amp;O Charges</title>
+<meta name="description" content="Work out brokerage, STT, GST and every other charge on an Indian stock, futures or options trade, and how many points you need just to break even.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/brokerage-calculator.html">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="Brokerage and charges calculator">
+<meta property="og:description" content="Work out brokerage, STT, GST and every other charge on an Indian stock, futures or options trade, and how many points you need just to break even.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/brokerage-calculator.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Brokerage and charges calculator", "description": "Work out brokerage, STT, GST and every other charge on an Indian stock, futures or options trade, and how many points you need just to break even.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/brokerage-calculator.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-IN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://castlingtrader.com/tradingmath/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Brokerage and charges calculator", "item": "https://castlingtrader.com/tradingmath/brokerage-calculator.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="Guides"><a href="position-size-calculator-india.html">Position size</a><a href="risk-reward-ratio-explained.html">Risk-reward</a><a href="nse-fno-lot-sizes.html">Lot sizes</a><a href="trading-journal-india.html">Journal</a><a href="guides.html">All guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="guides.html">Guides</a></p>
+<h1>Brokerage and charges calculator</h1>
+<p class="g-lede">Enter the trade and see what is left after brokerage, STT, exchange fees, GST and stamp duty. The box worth watching is the break-even one: how far price must move before you make a single rupee.</p>
+<div class="g-tool"><h3>What will this trade cost?</h3>
+<div class="gt-grid">
+<label>Segment<select id="b_s"><option value="mis">Equity intraday</option><option value="del">Equity delivery</option><option value="fut">Futures</option><option value="opt" selected>Options</option></select></label>
+<label>Buy price (₹)<input id="b_b" type="number" min="0.05" step="0.05" value="100"></label>
+<label>Sell price (₹)<input id="b_e" type="number" min="0.05" step="0.05" value="110"></label>
+<label>Quantity (units)<input id="b_q" type="number" min="1" step="1" value="65"></label>
+<label>Brokerage cap (₹ per order)<input id="b_c" type="number" min="0" step="1" value="20"></label>
+</div>
+<div class="gt-out"><div class="gt-res"><small>Total charges</small><b id="b_t">-</b></div><div class="gt-res"><small>Net profit or loss</small><b id="b_n">-</b></div><div class="gt-res"><small>Before charges</small><b id="b_g">-</b></div><div class="gt-res"><small>Move needed to break even</small><b id="b_p">-</b></div><div class="gt-res"><small>Brokerage</small><b id="b_1">-</b></div><div class="gt-res"><small>STT</small><b id="b_2">-</b></div><div class="gt-res"><small>Exchange + SEBI</small><b id="b_3">-</b></div><div class="gt-res"><small>Stamp duty</small><b id="b_4">-</b></div><div class="gt-res"><small>GST</small><b id="b_5">-</b></div></div>
+<p class="g-fine" id="b_note" style="margin-top:10px"></p></div>
+
+<h2>The rates behind the calculator</h2>
+<p>These are NSE rates as listed on <a href="https://zerodha.com/charges/" rel="noopener">Zerodha's charges page</a>, checked on 23 December 2026. STT, stamp duty, SEBI and exchange fees are the same whichever broker you use. Only the brokerage line changes, so if yours charges ₹10 or ₹25 an order, change the last field.</p>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Charge</th><th>Delivery</th><th>Intraday</th><th>Futures</th><th>Options</th></tr></thead><tbody>
+<tr><td>Brokerage</td><td>₹0</td><td>0.03% or ₹20, whichever is lower</td><td>0.03% or ₹20, whichever is lower</td><td>₹20 flat</td></tr>
+<tr><td>STT</td><td>0.1% on buy and sell</td><td>0.025% on sell</td><td>0.05% on sell</td><td>0.15% on sell premium</td></tr>
+<tr><td>Exchange (NSE)</td><td>0.00307%</td><td>0.00307%</td><td>0.00183%</td><td>0.03553% of premium</td></tr>
+<tr><td>Stamp duty, buy side</td><td>0.015%</td><td>0.003%</td><td>0.002%</td><td>0.003%</td></tr>
+<tr><td>SEBI fee</td><td>₹10 per crore</td><td>₹10 per crore</td><td>₹10 per crore</td><td>₹10 per crore</td></tr>
+<tr><td>GST</td><td>18% on brokerage + exchange + SEBI fee</td><td>same</td><td>same</td><td>same</td></tr>
+</tbody></table></div>
+<p>Delivery sells carry one more item, a depository charge. At Zerodha it is ₹15.34 per stock per day you sell, whatever the quantity. The calculator leaves it out because every broker sets its own.</p>
+
+<h2>The same kind of trade in four segments</h2>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Trade</th><th>Gross profit</th><th>Charges</th><th>Kept</th></tr></thead><tbody>
+<tr><td>Delivery, 100 shares, ₹500 to ₹510</td><td>₹1,000</td><td>₹112.28</td><td>₹887.72</td></tr>
+<tr><td>Intraday, 200 shares, ₹500 to ₹505</td><td>₹1,000</td><td>₹82.97</td><td>₹917.03</td></tr>
+<tr><td>Nifty futures, 1 lot, 25,000 to 25,050</td><td>₹3,250</td><td>₹967.91</td><td>₹2,282.09</td></tr>
+<tr><td>Nifty option, 1 lot, ₹100 to ₹110</td><td>₹650</td><td>₹63.86</td><td>₹586.14</td></tr>
+</tbody></table></div>
+<p>The futures row surprises people. A 50-point winner on one Nifty lot looks like ₹3,250, and ₹968 of it goes in charges. STT alone is ₹814, because it is charged on the full contract value of about ₹16 lakh, not on your margin.</p>
+
+<h2>Nifty option charges for 1 to 10 lots</h2>
+<p>Bought at ₹100, sold at ₹110, with a lot size of 65:</p>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Lots</th><th>Quantity</th><th>Gross profit</th><th>Charges</th><th>Share of profit</th><th>Break-even move</th></tr></thead><tbody>
+<tr><td>1</td><td>65</td><td>₹650</td><td>₹63.86</td><td>9.8%</td><td>0.97 points</td></tr>
+<tr><td>2</td><td>130</td><td>₹1,300</td><td>₹80.52</td><td>6.2%</td><td>0.60 points</td></tr>
+<tr><td>5</td><td>325</td><td>₹3,250</td><td>₹130.49</td><td>4.0%</td><td>0.38 points</td></tr>
+<tr><td>10</td><td>650</td><td>₹6,500</td><td>₹213.79</td><td>3.3%</td><td>0.31 points</td></tr>
+</tbody></table></div>
+<p>Brokerage is a flat ₹40 for the round trip whether you trade one lot or ten, so it hurts small positions most. By ten lots it hardly registers, and STT becomes the biggest item.</p>
+
+<h2>Cheap options are expensive to trade</h2>
+<p>Here is the break-even move on a single lot at different premiums. It is the reason ₹10 options so often feel like they never pay.</p>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Premium</th><th>Charges, one lot</th><th>Points to break even</th><th>As % of premium</th></tr></thead><tbody>
+<tr><td>₹10</td><td>₹48.74</td><td>0.75</td><td>7.5%</td></tr>
+<tr><td>₹25</td><td>₹51.05</td><td>0.79</td><td>3.1%</td></tr>
+<tr><td>₹50</td><td>₹54.91</td><td>0.85</td><td>1.7%</td></tr>
+<tr><td>₹100</td><td>₹62.61</td><td>0.97</td><td>1.0%</td></tr>
+<tr><td>₹200</td><td>₹78.02</td><td>1.20</td><td>0.6%</td></tr>
+</tbody></table></div>
+<p>A ₹10 option has to rise by about 7.5% before you are level. A ₹100 one needs 1.0%. The bid-ask gap comes on top of both, and it is usually wider on the cheap one.</p>
+
+<h2>If you hold an option to expiry</h2>
+<p>An option you bought that expires in the money is exercised automatically. STT is then 0.15% of the intrinsic value, instead of 0.15% of the premium you would have sold it for. On an index option close to expiry the two are nearly equal. Stock options are different, since they settle in shares and you need the full money or stock to take delivery. Most people close those early for that reason.</p>
+
+<h2>Using this before a trade</h2>
+<p>Look at the break-even move, then at your target. If the target is ₹3 away and charges need ₹1, you are giving up a third of the win and adding a third to the loss. A 1:2 setup on paper can end up closer to 1:1 in the account. You can see what that does to the win rate you need with the <a href="break-even-win-rate-calculator.html">break-even win rate calculator</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Why does my contract note differ by a rupee or two?</h3><p>Brokers round STT and stamp duty to the nearest rupee across the whole day's trades. This page works on one trade and keeps the paise.</p>
+<h3>Do I pay charges on a losing trade?</h3><p>Yes, all of them. They depend on turnover, not on profit.</p>
+<h3>Is the calculator right for BSE and Sensex options?</h3><p>Close, not exact. BSE lists 0.0325% on option premium against NSE's 0.03553%, and nothing on futures. The other lines are the same.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="profit-factor-calculator.html">Profit factor calculator</a>: whether your wins cover your losses once charges are in</li><li><a href="nse-fno-lot-sizes.html">NSE lot sizes</a>: the quantity to type above for any F&amp;O stock</li><li><a href="mis-vs-cnc-intraday-delivery.html">MIS vs CNC</a>: how the two product types differ beyond charges</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. This page is for education and is not investment advice. Markets carry risk of loss. Examples are hypothetical. Charges, margins and contract sizes change, so check the current figures with your broker and the exchange before you trade.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="guides.html">All guides</a> · <a href="position-size-calculator-india.html">Position size</a> · <a href="risk-reward-ratio-explained.html">Risk-reward</a> · <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a> · <a href="trading-journal-india.html">Trading journal</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://razorpay.me/@trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><br>Free tools: <a href="brokerage-calculator.html">Brokerage calculator</a> · <a href="mcx-lot-size.html">MCX lot sizes</a> · <a href="trading-compounding-calculator.html">Compounding calculator</a> · <a href="profit-factor-calculator.html">Profit factor</a> · <a href="break-even-win-rate-calculator.html">Break-even win rate</a> · <a href="stop-loss-calculator.html">Stop-loss calculator</a> · <a href="stock-average-calculator.html">Stock average calculator</a> · <a href="losing-streak-probability.html">Losing streak odds</a> · <a href="trading-journal-excel-template.html">Journal template</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+var R={del:[.001,.0000307,.00015],mis:[.00025,.0000307,.00003],fut:[.0005,.0000183,.00002],opt:[.0015,.0003553,.00003]};
+function inr(n,d){return (n<0?"\u2212":"")+"\u20b9"+Math.abs(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fee(s,q,b,e,c){var r=R[s],bv=q*b,sv=q*e,t=bv+sv,br=s==="del"?0:s==="opt"?2*c:Math.min(c,bv*.0003)+Math.min(c,sv*.0003),stt=(s==="del"?t:sv)*r[0],ex=t*r[1]+t*1e-6,st=bv*r[2],g=.18*(br+ex);return {br:br,stt:stt,ex:ex,st:st,g:g,t:br+stt+ex+st+g}}
+function run(){var s=$("b_s").value,b=num("b_b"),e=num("b_e"),q=num("b_q"),c=num("b_c"),ids=["b_t","b_n","b_g","b_p","b_1","b_2","b_3","b_4","b_5"];
+ if(!(b>0&&e>0&&q>0&&c>=0)){ids.forEach(function(i){$(i).textContent="-"});$("b_note").textContent="";return}
+ var f=fee(s,q,b,e,c),gross=(e-b)*q,net=gross-f.t,p=b;for(var i=0;i<60;i++)p=b+fee(s,q,b,p,c).t/q;
+ $("b_t").textContent=inr(f.t,2);$("b_n").textContent=inr(net,2);$("b_n").className=net>=0?"pos":"neg";$("b_g").textContent=inr(gross,2);$("b_p").textContent=inr(p-b,2);
+ $("b_1").textContent=inr(f.br,2);$("b_2").textContent=inr(f.stt,2);$("b_3").textContent=inr(f.ex,2);$("b_4").textContent=inr(f.st,2);$("b_5").textContent=inr(f.g,2);
+ $("b_note").textContent=gross>0?"Charges take "+(f.t/gross*100).toFixed(1)+"% of the gross profit."+(s==="del"?" Add your broker's depository charge on the sell.":""):"Charges add "+inr(f.t,2)+" to the loss."}
+["b_s","b_b","b_e","b_q","b_c"].forEach(function(i){$(i).addEventListener("input",run)});run();
+})();</script>
+</body>
+</html>

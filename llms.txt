@@ -22,12 +22,17 @@
 - [Stock average calculator](https://castlingtrader.com/tradingmath/stock-average-calculator.html): Average buy price, and how many shares to bring it down
 - [Free trading journal template for Excel and Google Sheets](https://castlingtrader.com/tradingmath/trading-journal-excel-template.html): A downloadable CSV, the columns and the formulas
 - [Position sizing methods compared](https://castlingtrader.com/tradingmath/position-sizing-methods-explained.html): Fixed risk, ATR and Kelly, worked through on one trade
+- [Brokerage and charges calculator](https://castlingtrader.com/tradingmath/brokerage-calculator.html): brokerage, STT, GST and break-even move for delivery, intraday, futures and options
+- [MCX lot sizes](https://castlingtrader.com/tradingmath/mcx-lot-size.html): lot size and value of a ₹1 move for gold, silver, crude oil, natural gas and metals
+- [Compounding calculator for trading](https://castlingtrader.com/tradingmath/trading-compounding-calculator.html): growth by day or by trade, with losses included
+- [Profit factor calculator](https://castlingtrader.com/tradingmath/profit-factor-calculator.html): formula, what is good, and how sample size misleads
 
 ## Guides for US traders
 - [US guides](https://castlingtrader.com/tradingmath/us/): position sizing and risk guides with US dollar examples
 - [How to calculate position size for US stocks](https://castlingtrader.com/tradingmath/us/position-size-calculator.html): formula and long and short examples in dollars
 - [How much to risk per trade: the 1% rule](https://castlingtrader.com/tradingmath/us/risk-per-trade.html): what losing streaks cost at different risk levels
-- [Pattern day trader (PDT) rule and position size](https://castlingtrader.com/tradingmath/us/pattern-day-trader-rule.html): the $25,000 rule, cash accounts and why buying power is not a risk budget
+- [The pattern day trader rule in 2026](https://castlingtrader.com/tradingmath/us/pattern-day-trader-rule.html): FINRA removed the $25,000 minimum from 4 June 2026, with a broker phase-in to 20 October 2027
+- [Futures position size calculator](https://castlingtrader.com/tradingmath/us/futures-position-size-calculator.html): contracts, point and tick values for ES, NQ, CL, GC and micros
 - [Crypto position size calculator](https://castlingtrader.com/tradingmath/us/crypto-position-size-calculator.html): sizing futures in dollars, leverage and liquidation
 
 ## About

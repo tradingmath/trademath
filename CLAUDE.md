@@ -42,7 +42,7 @@ Script load order matters: `calc.js` → `journal.js` → `projection.js` → `a
 
 ## Calculator (calc.js)
 - **Instrument tabs**: Options / Futures / Equity (replaces old market chips)
-- **Symbol autocomplete**: 150+ NSE symbols with lot sizes (NIFTY=75, BANKNIFTY=35, etc.)
+- **Symbol autocomplete**: 150+ NSE symbols with lot sizes (NIFTY=65, BANKNIFTY=30, SENSEX=20, 25 from Jan 2027, etc.)
 - **MIS/NRML toggle**: MIS = 50% margin for futures, 5× leverage for equity
 - **Zerodha fees** (single `FEE_RATES` table in calc.js, verified against zerodha.com/charges, Nov 2026; F&O STT per Budget 2026, effective 1 Apr 2026). Re-check when SEBI/NSE revise.
   - Equity delivery: ₹0 brokerage, STT 0.1% buy+sell, NSE 0.00307%, stamp 0.015% buy

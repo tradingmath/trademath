@@ -137,7 +137,7 @@ const SYMBOLS = [
   {name:"BANKNIFTY",   lot:30,   sector:"Index",    marginNRML:51000,  indexOnly:true, verified:true},
   {name:"FINNIFTY",    lot:60,   sector:"Index",    marginNRML:91000,  indexOnly:true, verified:true},
   {name:"MIDCPNIFTY",  lot:120,  sector:"Index",    marginNRML:88000,  indexOnly:true, verified:true},
-  {name:"SENSEX",      lot:10,   sector:"Index",    marginNRML:90000,  indexOnly:true},
+  {name:"SENSEX",      lot:new Date() >= new Date(2027, 0, 1) ? 25 : 20,   sector:"Index",    marginNRML:90000,  indexOnly:true},
   {name:"BANKEX",      lot:15,   sector:"Index",    marginNRML:58000,  indexOnly:true},
   // Stock F&O: lot sizes from the Kite NFO instruments list (30 Oct 2026). marginNRML is approx. 20% of price x lot.
   {name:"360ONE", lot:500, sector:"Finance", marginNRML:102000, verified:true},

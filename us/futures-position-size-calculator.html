@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Futures Position Size Calculator: ES, NQ, MES, CL, GC</title>
+<meta name="description" content="Find how many futures contracts to trade from your account, risk and stop in points. Point and tick values for ES, NQ, YM, RTY, crude oil, gold and the micros.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#131d2c">
+<link rel="canonical" href="https://castlingtrader.com/tradingmath/us/futures-position-size-calculator.html">
+<link rel="alternate" hreflang="en-IN" href="https://castlingtrader.com/tradingmath/position-size-calculator-india.html">
+<link rel="alternate" hreflang="en-US" href="https://castlingtrader.com/tradingmath/us/position-size-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://castlingtrader.com/tradingmath/us/position-size-calculator.html">
+<link rel="icon" href="/tradingmath/logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/tradingmath/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/tradingmath/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="TradingMath">
+<meta property="og:title" content="Futures position size calculator">
+<meta property="og:description" content="Find how many futures contracts to trade from your account, risk and stop in points. Point and tick values for ES, NQ, YM, RTY, crude oil, gold and the micros.">
+<meta property="og:url" content="https://castlingtrader.com/tradingmath/us/futures-position-size-calculator.html">
+<meta property="og:image" content="https://castlingtrader.com/tradingmath/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var s=JSON.parse(localStorage.getItem("tm_settings")||"{}");document.documentElement.dataset.theme=s.darkMode===false?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preload" href="/tradingmath/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tradingmath/fonts.css?v=140c3a0f">
+<link rel="stylesheet" href="/tradingmath/styles.css?v=e7980349">
+<link rel="stylesheet" href="/tradingmath/guide.css?v=f67f3956">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Futures position size calculator", "description": "Find how many futures contracts to trade from your account, risk and stop in points. Point and tick values for ES, NQ, YM, RTY, crude oil, gold and the micros.", "mainEntityOfPage": "https://castlingtrader.com/tradingmath/us/futures-position-size-calculator.html", "image": "https://castlingtrader.com/tradingmath/og-image.png", "inLanguage": "en-US", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "TradingMath", "url": "https://castlingtrader.com/tradingmath/"}, "publisher": {"@type": "Organization", "name": "TradingMath", "logo": {"@type": "ImageObject", "url": "https://castlingtrader.com/tradingmath/logo-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradingMath", "item": "https://castlingtrader.com/tradingmath/"}, {"@type": "ListItem", "position": 2, "name": "US guides", "item": "https://castlingtrader.com/tradingmath/us/"}, {"@type": "ListItem", "position": 3, "name": "Futures position size calculator", "item": "https://castlingtrader.com/tradingmath/us/futures-position-size-calculator.html"}]}</script>
+</head>
+<body>
+<header class="g-head"><a class="g-brand" href="/tradingmath/"><img src="/tradingmath/logo-icon.svg" alt="" width="28" height="28"><span>Trading<b>Math</b></span></a>
+<nav class="g-nav" aria-label="US guides"><a href="position-size-calculator.html">Position size</a><a href="risk-per-trade.html">Risk per trade</a><a href="pattern-day-trader-rule.html">PDT rule</a><a href="futures-position-size-calculator.html">Futures</a><a href="crypto-position-size-calculator.html">Crypto</a><a href="./">All US guides</a></nav>
+<a class="g-cta" href="/tradingmath/">Open calculator</a></header>
+<main class="g-doc">
+<p class="g-crumb"><a href="/tradingmath/">TradingMath</a> / <a href="./">US guides</a></p>
+<h1>Futures position size calculator</h1>
+<p class="g-lede">Pick the contract, enter your stop in points, and get the number of contracts that keeps the loss inside your limit. If the answer is zero, the micro contract is usually the way in.</p>
+<div class="g-tool"><h3>How many contracts?</h3>
+<div class="gt-grid">
+<label>Contract<select id="f_c"><option value="50|0.25">ES - E-mini S&amp;P 500</option><option value="5|0.25" selected>MES - Micro E-mini S&amp;P 500</option><option value="20|0.25">NQ - E-mini Nasdaq-100</option><option value="2|0.25">MNQ - Micro E-mini Nasdaq-100</option><option value="5|1">YM - E-mini Dow</option><option value="0.5|1">MYM - Micro E-mini Dow</option><option value="50|0.1">RTY - E-mini Russell 2000</option><option value="5|0.1">M2K - Micro E-mini Russell 2000</option><option value="1000|0.01">CL - Crude Oil</option><option value="100|0.01">MCL - Micro WTI Crude Oil</option><option value="100|0.1">GC - Gold</option><option value="10|0.1">MGC - Micro Gold</option></select></label>
+<label>Account size ($)<input id="f_a" type="number" min="1" step="500" value="10000"></label>
+<label>Risk per trade (%)<input id="f_r" type="number" min="0.1" step="0.1" value="1"></label>
+<label>Stop distance (points)<input id="f_s" type="number" min="0.01" step="0.25" value="8"></label>
+<label>Fees per contract, round trip ($)<input id="f_f" type="number" min="0" step="0.1" value="1.5"></label>
+</div><div class="gt-out"><div class="gt-res"><small>Contracts</small><b id="f_n">-</b></div><div class="gt-res"><small>Loss per contract</small><b id="f_1">-</b></div><div class="gt-res"><small>Actual risk</small><b id="f_x">-</b></div><div class="gt-res"><small>Stop in ticks</small><b id="f_t">-</b></div></div>
+<p class="g-fine" id="f_note" style="margin-top:10px"></p></div>
+
+<h2>Point and tick values</h2>
+<div class="g-tablewrap"><table class="g-table"><thead><tr><th>Contract</th><th>Symbol</th><th>One point</th><th>Tick</th><th>One tick</th></tr></thead><tbody>
+<tr><td>E-mini S&amp;P 500</td><td>ES</td><td>$50</td><td>0.25</td><td>$12.50</td></tr>
+<tr><td>Micro E-mini S&amp;P 500</td><td>MES</td><td>$5</td><td>0.25</td><td>$1.25</td></tr>
+<tr><td>E-mini Nasdaq-100</td><td>NQ</td><td>$20</td><td>0.25</td><td>$5</td></tr>
+<tr><td>Micro E-mini Nasdaq-100</td><td>MNQ</td><td>$2</td><td>0.25</td><td>$0.50</td></tr>
+<tr><td>E-mini Dow</td><td>YM</td><td>$5</td><td>1</td><td>$5</td></tr>
+<tr><td>Micro E-mini Dow</td><td>MYM</td><td>$0.50</td><td>1</td><td>$0.50</td></tr>
+<tr><td>E-mini Russell 2000</td><td>RTY</td><td>$50</td><td>0.1</td><td>$5</td></tr>
+<tr><td>Micro E-mini Russell 2000</td><td>M2K</td><td>$5</td><td>0.1</td><td>$0.50</td></tr>
+<tr><td>Crude Oil</td><td>CL</td><td>$1,000</td><td>0.01</td><td>$10</td></tr>
+<tr><td>Micro WTI Crude Oil</td><td>MCL</td><td>$100</td><td>0.01</td><td>$1</td></tr>
+<tr><td>Gold</td><td>GC</td><td>$100</td><td>0.1</td><td>$10</td></tr>
+<tr><td>Micro Gold</td><td>MGC</td><td>$10</td><td>0.1</td><td>$1</td></tr>
+</tbody></table></div>
+<p>For crude oil a "point" is a full dollar per barrel, and for gold it is a dollar per ounce. Every micro index and gold contract is a tenth of its big brother, and so is Micro WTI. These are standard CME Group contract specs. Exchanges can change them, so glance at the spec page for anything you have not traded before.</p>
+
+<h2>The formula</h2>
+<div class="g-formula">Contracts = (Account × Risk %) ÷ (Stop in points × Point value + Fees)</div>
+<p>Round down, always. Rounding 1.8 up to 2 means risking more than you decided to, on a decision you made when you were calm.</p>
+
+<h2>One stop, two contracts</h2>
+<p>You have $10,000, you risk 1%, and your setup on the S&amp;P needs an 8-point stop.</p>
+<ul><li><b>On ES</b>, 8 points is $400 a contract. Your limit is $100. The answer is zero.</li><li><b>On MES</b>, 8 points is $40, or $41.50 with fees. The answer is two contracts and about $83 at risk.</li></ul>
+<p>To trade a single ES with that stop at 1% risk you would need about $40,000. Plenty of people trade it with $10,000 anyway because the broker's day margin allows it. That is a 4% loss on one ordinary stop-out, and five of those in a row is close to a fifth of the account.</p>
+
+<h2>Day margin is not your position size</h2>
+<p>Some brokers let you open an MES for well under $100 of intraday margin. It tells you what they need to hold while the trade is on. It has nothing to do with what you lose if the market runs 40 points through your stop on a data release. Size from the stop, then check that the margin fits.</p>
+
+<h2>Overnight and news gaps</h2>
+<p>A stop order becomes a market order when it is touched. In a fast market the fill can be several points worse, and after the weekend it can be a lot worse. If you hold through events, assume a wider stop in the calculator than the one on your chart. Unlike a stock you paid for in full, a futures position can lose more than the money in the account.</p>
+
+<h2>Common questions</h2>
+<h3>How many MES contracts can I trade with $5,000?</h3><p>At 1% risk you have $50 to lose. With a 5-point stop that is $25 a contract before fees, so one contract once fees are counted. With a 10-point stop one contract is already slightly over.</p>
+<h3>Did the pattern day trader rule ever apply to futures?</h3><p>No. It covered stocks and options in margin accounts, and it has now been <a href="pattern-day-trader-rule.html">replaced</a>. Futures have their own margin system.</p>
+<h3>Points or ticks?</h3><p>Either works if you stay consistent. The calculator takes points and shows the ticks, since most order tickets want ticks.</p>
+<h2>Related guides</h2><ul class="g-related"><li><a href="risk-per-trade.html">How much to risk per trade</a>: choosing the percentage</li><li><a href="position-size-calculator.html">Position size for US stocks</a>: the same sum in shares</li><li><a href="crypto-position-size-calculator.html">Crypto futures sizing</a>: with leverage and liquidation</li></ul>
+<aside class="g-box"><b>Planning the next trade?</b> The free TradingMath calculator works out the quantity from your entry, stop and risk, then saves the trade to a journal. No sign-up needed.<br><a class="g-btn" href="/tradingmath/">Open the calculator</a></aside>
+<p class="g-fine">Updated 23 December 2026. Educational content only. It is not investment, legal or tax advice, and it is not a recommendation to buy or sell any security or futures contract. Trading involves risk of loss, and futures losses can exceed your deposit. Examples are hypothetical. TradingMath is a software tool, not a broker-dealer, investment adviser or commodity trading advisor. Contract specs, fees and margins change, so confirm them with your broker and the exchange.</p>
+</main>
+<footer class="g-foot"><a href="/tradingmath/">Calculator</a> · <a href="./">US guides</a> · <a href="position-size-calculator.html">Position size</a> · <a href="risk-per-trade.html">Risk per trade</a> · <a href="pattern-day-trader-rule.html">PDT rule</a> · <a href="futures-position-size-calculator.html">Futures</a> · <a href="crypto-position-size-calculator.html">Crypto</a> · <a href="/tradingmath/privacy.html">Privacy</a> · <a href="/tradingmath/terms.html">Terms</a> · <a href="https://buymeacoffee.com/trademath" target="_blank" rel="noopener">Support TradingMath</a> · <a href="/tradingmath/about.html">About</a> · <a href="/tradingmath/contact.html">Contact</a> · <a href="mailto:contact@castlingtrader.com">contact@castlingtrader.com</a><nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav></footer>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},num=function(i){return parseFloat($(i).value)};
+function usd(n){return "$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function run(){var v=$("f_c").value.split("|"),p=+v[0],t=+v[1],a=num("f_a"),r=num("f_r"),s=num("f_s"),f=num("f_f");
+ if(!(a>0&&r>0&&s>0&&f>=0)){["f_n","f_1","f_x","f_t"].forEach(function(i){$(i).textContent="-"});$("f_note").textContent="";return}
+ var b=a*r/100,l=s*p+f,n=Math.floor(b/l+1e-9);$("f_n").textContent=n;$("f_1").textContent=usd(l);$("f_x").textContent=usd(n*l);$("f_t").textContent=Math.round(s/t*100)/100;
+ $("f_note").textContent=n<1?"One contract loses "+usd(l)+" at this stop, more than your "+usd(b)+" limit. Try the micro, or skip it.":"Your limit is "+usd(b)+". Slippage is extra."}
+["f_c","f_a","f_r","f_s","f_f"].forEach(function(i){$(i).addEventListener("input",run)});run();
+})();</script>
+</body>
+</html>

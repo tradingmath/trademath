@@ -63,6 +63,9 @@ AddType "text/markdown; charset=UTF-8" .md
   <FilesMatch "^index\.html$">
     Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
   </FilesMatch>
+  <FilesMatch "\.csv$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
   <FilesMatch "^index\.md$">
     Header set Link '<https://castlingtrader.com/tradingmath/>; rel="canonical"'
     Header set X-Robots-Tag "noindex"
