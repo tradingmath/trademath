@@ -214,7 +214,9 @@ git push origin main
 - `us/` holds the US guides (`/us/`, position size, risk per trade, PDT rule, crypto). They use `/`-rooted asset links, `lang="en-US"`, hreflang pairs with the India pages, and their own US-appropriate disclaimer (no SEBI text). `tools/stamp_assets.py` stamps `us/*.html` too. Keep the PDT and margin wording hedged ("rules change, check FINRA and your broker").
 
 ## Look and layout (Dec 2026 refresh)
-- Default palette is **navy** (Private Bank Navy, approved by the user). `--gold` is only for the position-size tile. The old default key `gold` is read as `navy`; the gold accent is now the key `amber`.
+- Default palette is **navy** (Private Bank Navy, approved by the user). `--gold` is only for the position-size tile. The old default key `gold` is read as `navy`; the key `amber` ("Original gold") is the complete old look, surfaces and glow included. New colours: teal, indigo, rose, bronze.
 - Page switch (`.tabs`) sits inside the header; at 760px and below it is a fixed bottom bar. Do not put `transform`, `filter` or `backdrop-filter` on `.header`: that would break the fixed bar.
 - Calculator: `.calc-left` = inputs, `.calc-right` = results, targets, today. At 1000px and below both columns become `display:contents` and `order` puts results above inputs (the pop-out window uses the same order).
 - Motion is CSS or `element.animate` only, opacity/transform, about 250 ms or less, none on first load, and off with `prefers-reduced-motion`. No animation libraries.
+- Width: the page fills the screen up to 2360px. Calculator is 3 columns from 1500px. Journal: `.perf` holds the month calendars (natural size, one row when they fit) and `.eq` (running profit, `perfPanel()` in journal.js). Phones swipe the months sideways.
+- Before a deploy, check widths 320 to 3440 with the Sign in button visible (it is hidden locally because the server API is missing, and it makes the header wider).

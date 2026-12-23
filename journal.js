@@ -833,7 +833,7 @@ function renderCalendar() {
       const pnl     = dayPnl[dateStr];
       const cls     = pnl === undefined ? "cal-day" : pnl > 0 ? "cal-day win" : "cal-day loss";
       const todayCls = dateStr === today ? " today-dot" : "";
-      cells.push(`<div class="${cls}${todayCls}"${pnl!==undefined?` data-p="${fmtINR(pnl).replace(/\.00$/, "")}"`:""} title="${dateStr}${pnl!==undefined?" · "+fmtINR(pnl):""}">${d}</div>`);
+      cells.push(`<div class="${cls}${todayCls}" title="${dateStr}${pnl!==undefined?" · "+fmtINR(pnl):""}">${d}</div>`);
     }
     const pnlStr = tradingDays
       ? `<span class="${moPnl>=0?"td-pos":"td-neg"}">${fmtINR(moPnl)}</span> · ${tradingDays} day${tradingDays!==1?"s":""}`
@@ -850,7 +850,7 @@ function renderCalendar() {
   const years = Object.keys(byYear).sort((x, y) => y - x);                     // newest year first
   let html;
   if (years.length <= 1) {
-    html = `<div class="cal-section">${monthHTML.join("")}</div>`;              // one year: no year group, just the months
+    html = `<div class="cal-section" style="--n:${monthHTML.length}">${monthHTML.join("")}</div>`;              // one year: no year group, just the months
   } else {
     html = years.map(y => {
       const yPnl = Object.entries(dayPnl).filter(([d]) => d.startsWith(y)).reduce((s2, [, v]) => s2 + v, 0);
@@ -860,7 +860,50 @@ function renderCalendar() {
     }).join("");
   }
 
-  wrap.innerHTML = `<div class="p-title" style="margin-bottom:10px">Monthly performance</div>${html}`;
+  wrap.innerHTML = `<div class="p-title" style="margin-bottom:10px">Monthly performance</div><div class="perf${years.length > 1 ? " by-year" : ""}">${html}${perfPanel(dayPnl)}</div>`;
+  wrap.querySelectorAll(".cal-section").forEach(s => { s.scrollLeft = s.scrollWidth; });   // phones: start at the newest month
+  const box = wrap.querySelector(".eq-plot");
+  if (box) {                                                                    // point at the line to read any day
+    const days = Object.keys(dayPnl).sort(), read = wrap.querySelector(".eq-read"), rest = read.innerHTML, line = box.querySelector(".eq-cur");
+    let run = 0; const totals = days.map(d => run += dayPnl[d]);
+    box.addEventListener("pointermove", e => {
+      const r = box.getBoundingClientRect(), i = Math.max(1, Math.min(days.length, Math.round((e.clientX - r.left) / r.width * days.length)));
+      line.style.left = i / days.length * 100 + "%"; line.hidden = false;
+      const v = dayPnl[days[i - 1]];
+      read.innerHTML = `${esc(shortDate(days[i - 1]))} <b class="${tone(v)}">${v > 0 ? "+" : ""}${fmtINR(v)}</b> · total ${fmtINR(totals[i - 1])}`;
+    });
+    box.addEventListener("pointerleave", () => { line.hidden = true; read.innerHTML = rest; });
+  }
+}
+
+/* The space beside the calendar: running profit as a line, and the figures that explain it. Follows the same date range. */
+function perfPanel(dayPnl) {
+  const days = Object.keys(dayPnl).sort();
+  if (!days.length) return "";
+  let run = 0; const pts = [0, ...days.map(d => run += dayPnl[d])];
+  const hi = Math.max(...pts), lo = Math.min(...pts), span = hi - lo || 1, H = 100;
+  const x = i => +(i / days.length * 100).toFixed(3), y = v => +((hi - v) / span * H).toFixed(2);
+  const d = pts.map((v, i) => (i ? "L" : "M") + x(i) + " " + y(v)).join(""), up = run >= 0 ? "up" : "down";
+  const list = trades.filter(t => inRange(t) && hasRealized(t)).map(t => pnlForTrade(t) || 0);
+  const W = list.filter(v => v > 0), L = list.filter(v => v < 0), sum = a => a.reduce((s, v) => s + v, 0);
+  const best = days.reduce((a, b) => dayPnl[b] > dayPnl[a] ? b : a), worst = days.reduce((a, b) => dayPnl[b] < dayPnl[a] ? b : a);
+  const m = v => fmtINR(Math.abs(v) >= 100 ? Math.round(v) : v).replace(/\.00$/, "");      // whole rupees: this is an overview
+  const row = (k, v, cls) => `<div><span>${k}</span><b class="${cls || ""}">${v}</b></div>`;
+  return `<section class="eq" aria-label="Running profit and loss">
+    <div class="eq-chart">
+      <div class="eq-head"><span>Running profit and loss</span><span class="eq-read">${days.length} trading day${days.length !== 1 ? "s" : ""} · total <b class="${tone(run)}">${m(run)}</b></span></div>
+      ${days.length < 2 ? `<div class="eq-wait">Your profit line starts here. It draws itself once you have closed trades on two or more days.</div>` : `<div class="eq-body"><div class="eq-y"><span>${m(hi)}</span><span>${m(lo)}</span></div>
+        <div class="eq-plot"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="eq-fill ${up}" d="${d}L100 ${y(0)}L0 ${y(0)}Z"/><line class="eq-zero" x1="0" x2="100" y1="${y(0)}" y2="${y(0)}"/><path class="eq-line ${up}" d="${d}"/></svg><i class="eq-cur" hidden></i></div></div>
+      <div class="eq-x"><span>${esc(shortDate(days[0]))}</span><span>${esc(shortDate(days[days.length - 1]))}</span></div>`}
+    </div>
+    <div class="eq-facts">
+      ${row("Best day", dayPnl[best] > 0 ? m(dayPnl[best]) : "—", dayPnl[best] > 0 ? "td-pos" : "")}
+      ${row("Worst day", dayPnl[worst] < 0 ? m(dayPnl[worst]) : "—", dayPnl[worst] < 0 ? "td-neg" : "")}
+      ${row("Average win", W.length ? m(sum(W) / W.length) : "—", W.length ? "td-pos" : "")}
+      ${row("Average loss", L.length ? m(sum(L) / L.length) : "—", L.length ? "td-neg" : "")}
+      ${row('<span title="Total won divided by total lost. Above 1 means you are making money.">Profit factor</span>', W.length && L.length ? (sum(W) / -sum(L)).toFixed(2) : "—")}
+    </div>
+  </section>`;
 }
 
 /* ══════════════ TOGGLE FUNCTIONS (called from HTML onclick) ══════════════ */
@@ -1089,7 +1132,7 @@ function renderReportsInner() {
             <td class="num"><b class="${moRet !== null ? tone(moRet) : ""}">${moRet !== null ? pctTxt(moRet) : "—"}</b></td>
             <td class="c-res t-dim">${moWins.length}W / ${moClosed.length-moWins.length}L</td>
             <td class="num fee-col">${moReal.length ? fullINR(moFees, true) : "—"}</td>
-            <td class="c-act"><button type="button" class="btn btn-ghost btn-sm rep-share" data-level="trader" onclick="event.stopPropagation();openReportCard('${mo}')" title="Share this month as a card">&#128202;</button></td>
+            <td class="c-act"><button type="button" class="btn btn-ghost btn-sm rep-share" data-level="trader" onclick="event.stopPropagation();openReportCard('${mo}')" title="Share this month as a card" aria-label="Share this month as a card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button></td>
           </tr>
           ${daysHTML}
         </tbody>`;

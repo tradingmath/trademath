@@ -3,7 +3,7 @@
    The Settings page is STAGED: its controls only edit a draft. Nothing is saved or applied until the user
    presses "Save changes" and confirms. getAppSettings() always returns what is actually saved. */
 
-const ACCENT_NAMES = ["navy", "amber", "blue", "purple", "monochrome", "vermilion", "emerald", "tangerine"];   // the colours that are offered
+const ACCENT_NAMES = ["navy", "amber", "blue", "purple", "monochrome", "vermilion", "emerald", "tangerine", "teal", "indigo", "rose", "bronze"];   // the colours that are offered
 const BASE_THEMES  = ["midnight", "oled"];
 function getAppSettings() {
   let s = {};
@@ -428,14 +428,18 @@ const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").m
 /* ══════════════ THEME & PALETTES ══════════════ */
 const ACCENT_COLORS = {
   navy:       { dark:"#8fb8e8", light:"#1f5a99", dim:"rgba(96,152,214,.15)", solid:"#2f6cae", solidLight:"#173f6d" },
-  amber:      { dark:"#ffb400", light:"#a86e00", dim:"rgba(255,180,0,.14)", solid:"#ffb400" },
+  amber:      { dark:"#ffb400", light:"#965f00", dim:"rgba(255,180,0,.14)", solid:"#ffb400", skin:"amber", oled:true },   // the original TradingMath look; OLED black works with it, as before
   blue:       { dark:"#3b82f6", light:"#2563eb", dim:"rgba(59,130,246,.15)", solid:"#2563eb" },
-  purple:     { dark:"#8b5cf6", light:"#7c3aed", dim:"rgba(139,92,246,.15)", solid:"#7c3aed" },
+  purple:     { dark:"#a78bfa", light:"#7c3aed", dim:"rgba(139,92,246,.15)", solid:"#7c3aed" },
   monochrome: { dark:"#94a3b8", light:"#475569", dim:"rgba(148,163,184,.15)" },
   /* Colour themes: they also set the surfaces (see styles.css, data-skin). Named by colour only. */
   vermilion:  { dark:"#ff5a2c", light:"#d4410f", dim:"rgba(255,90,44,.15)",  solid:"#ff5a2c", skin:"vermilion" },
   emerald:    { dark:"#00d09c", light:"#00875f", dim:"rgba(0,208,156,.15)",  solid:"#00b386", skin:"emerald" },
-  tangerine:  { dark:"#ff7a1a", light:"#c2570a", dim:"rgba(255,122,26,.15)", solid:"#ff6b00", skin:"tangerine" }
+  tangerine:  { dark:"#ff7a1a", light:"#c2570a", dim:"rgba(255,122,26,.15)", solid:"#ff6b00", skin:"tangerine" },
+  teal:       { dark:"#2dd4bf", light:"#0f766e", dim:"rgba(45,212,191,.14)",  solid:"#0f766e" },
+  indigo:     { dark:"#a5b4fc", light:"#4338ca", dim:"rgba(129,140,248,.16)", solid:"#4f46e5" },
+  rose:       { dark:"#f9a8d4", light:"#be185d", dim:"rgba(244,114,182,.14)", solid:"#be185d" },
+  bronze:     { dark:"#d6a77a", light:"#8a5524", dim:"rgba(214,167,122,.15)", solid:"#935a29", skin:"bronze" }
 };
 
 // Black or white text, whichever has the higher contrast on the given hex fill.
@@ -453,7 +457,7 @@ function applyAccent(name) {
   const solid = (!isDark && c.solidLight) || c.solid || val;
   const html = document.documentElement;
   if (c.skin) html.dataset.skin = c.skin; else delete html.dataset.skin;
-  const bw = document.getElementById("base_theme_wrap"); if (bw) bw.dataset.skin = c.skin ? "1" : "";
+  const bw = document.getElementById("base_theme_wrap"); if (bw) bw.dataset.skin = c.skin && !c.oled ? "1" : "";
   const root = html.style;
   root.setProperty("--accent",       val);
   root.setProperty("--accent-dim",   c.dim);

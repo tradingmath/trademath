@@ -98,7 +98,7 @@
     const m = $("onbModal"); if (m) m.remove(); onbOpen = false;
     if (markDone) maybeOfferTour();
   }
-  const LOOKS = { navy: "Navy", amber: "Gold", vermilion: "Vermilion", emerald: "Emerald", tangerine: "Tangerine" };   // a few to pick from at sign-up; Settings has the full list
+  const LOOKS = { navy: "Navy", amber: "Original gold", vermilion: "Vermilion", emerald: "Emerald", tangerine: "Tangerine" };   // a few to pick from at sign-up; Settings has the full list
   function curLook() { const s = S(); return { dark: s.darkMode !== false, accent: ACCENT_NAMES.includes(s.accentColor) ? s.accentColor : "navy", base: BASE_THEMES.includes(s.baseTheme) ? s.baseTheme : "midnight" }; }
   function applyLook(l) { saveSetting("darkMode", l.dark); saveSetting("accentColor", l.accent); saveSetting("baseTheme", l.base); applyDarkToggle(l.dark); if (window.populateForm) populateForm(); }
   function restoreLook() { if (onb && onb.look0 && JSON.stringify(onb.look) !== JSON.stringify(onb.look0)) { onb.look = onb.look0; applyLook(onb.look0); } }
@@ -123,7 +123,7 @@
         <div class="chips">${chip("dark", "🌙 Dark", l.dark)}${chip("light", "☀ Light", !l.dark)}</div>
         <p class="onb-sub" style="margin-top:14px">Accent colour</p>
         <div class="swatches">${Object.keys(LOOKS).map(k => `<button type="button" class="sw${l.accent === k ? " on" : ""}" data-acc="${k}" aria-pressed="${l.accent === k}"><i style="background:${ACCENT_COLORS[k].dark}"></i>${LOOKS[k]}</button>`).join("")}</div>
-        ${l.dark && !(ACCENT_COLORS[l.accent] && ACCENT_COLORS[l.accent].skin) ? `<p class="onb-sub" style="margin-top:14px">Dark background</p><div class="chips">${chip("midnight", "Midnight navy", l.base === "midnight")}${chip("oled", "OLED black", l.base === "oled")}</div>` : ""}`;
+        ${l.dark && !(ACCENT_COLORS[l.accent] && ACCENT_COLORS[l.accent].skin && !ACCENT_COLORS[l.accent].oled) ? `<p class="onb-sub" style="margin-top:14px">Dark background</p><div class="chips">${chip("midnight", "Midnight navy", l.base === "midnight")}${chip("oled", "OLED black", l.base === "oled")}</div>` : ""}`;
       b.querySelectorAll(".chip").forEach(c => c.onclick = () => { const k = c.dataset.k; if (k === "dark" || k === "light") l.dark = k === "dark"; else l.base = k; applyLook(l); paintStep(); });
       b.querySelectorAll(".sw").forEach(c => c.onclick = () => { l.accent = c.dataset.acc; applyLook(l); paintStep(); });
       return;

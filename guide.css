@@ -59,3 +59,6 @@ body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-h
 .social a { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--border); color:var(--fg3); text-decoration:none; transition:color .15s, border-color .15s, transform .15s; }
 .social a:hover, .social a:focus-visible { color:var(--accent); border-color:var(--accent); transform:translateY(-1px); }
 .social svg { width:16px; height:16px; fill:currentColor; display:block; }
+
+/* Moving between guides fades instead of flashing (browsers without support just load the page) */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation:auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration:.16s; } }

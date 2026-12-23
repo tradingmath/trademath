@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=140c3a0f">
 <link rel="icon" href="logo-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=39702bf4">
+<link rel="stylesheet" href="styles.css?v=e7980349">
 <script>
 /* Runs before the page paints: apply the saved theme and level now, and keep the page hidden until the app has
    finished setting itself up, so nothing flashes dark, then light, or jumps between modes. */
@@ -38,10 +38,11 @@ try{s=JSON.parse(localStorage.getItem("tm_settings")||"{}")||{}}catch(e){}
 d.dataset.ui=["quick","trader","pro"].indexOf(s.uiLevel)>=0?s.uiLevel:"trader";
 d.dataset.theme=s.darkMode===false?"light":"dark";
 if(s.baseTheme==="oled")d.dataset.baseTheme="oled";
-if({vermilion:1,emerald:1,tangerine:1}[s.accentColor])d.dataset.skin=s.accentColor;
+if({amber:1,bronze:1,vermilion:1,emerald:1,tangerine:1}[s.accentColor])d.dataset.skin=s.accentColor;
 d.classList.add("tm-boot");
 setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
 </script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <noscript><p style="padding:16px;font:14px/1.6 sans-serif">TradingMath needs JavaScript to calculate position size and keep your journal. Please turn JavaScript on, then reload this page. Guides that work without it: <a href="position-size-calculator-india.html">position size</a>, <a href="risk-reward-ratio-explained.html">risk-reward</a>, <a href="nse-fno-lot-sizes.html">F&amp;O lot sizes</a>.</p></noscript>
@@ -478,7 +479,8 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
   <div class="lvl-note" data-level="below-pro">Some settings are hidden at this level. Open the <b>level menu</b> in the top bar and choose <b>Pro</b> to see everything.</div>
 
   <!-- Theme & Colors -->
-  <div class="settings-section" style="margin-top:20px">
+  <div class="set-cols">
+  <div class="settings-section">
     <div class="p-title">Appearance &amp; Palettes</div>
     <div class="toggle-row">
       <div>
@@ -500,7 +502,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
     <!-- Accent Color Palette -->
     <div style="margin-top:16px">
       <div style="font-size:12px;color:var(--fg2);font-weight:500;margin-bottom:4px">Accent Color Palette</div>
-      <div style="font-size:11px;color:var(--fg3);margin-bottom:10px;line-height:1.5">Default is navy, which stays out of the way of the green and red you read profit and loss by.</div>
+      <div style="font-size:11px;color:var(--fg3);margin-bottom:10px;line-height:1.5">Default is navy, which stays out of the way of the green and red you read profit and loss by. Original gold is the look TradingMath had before.</div>
       <div class="palette-grid">
         <div class="palette-card active" data-color="navy">
           <span class="palette-dot" style="background:#2f6cae"></span>
@@ -508,7 +510,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         </div>
         <div class="palette-card" data-color="amber">
           <span class="palette-dot" style="background:#ffb400"></span>
-          <span class="palette-name">Gold</span>
+          <span class="palette-name">Original gold</span>
         </div>
         <div class="palette-card" data-color="blue">
           <span class="palette-dot" style="background:#3b82f6"></span>
@@ -533,6 +535,22 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         <div class="palette-card" data-color="tangerine">
           <span class="palette-dot" style="background:#ff7a1a"></span>
           <span class="palette-name">Tangerine</span>
+        </div>
+        <div class="palette-card" data-color="teal">
+          <span class="palette-dot" style="background:#2dd4bf"></span>
+          <span class="palette-name">Teal</span>
+        </div>
+        <div class="palette-card" data-color="indigo">
+          <span class="palette-dot" style="background:#818cf8"></span>
+          <span class="palette-name">Indigo</span>
+        </div>
+        <div class="palette-card" data-color="rose">
+          <span class="palette-dot" style="background:#f472b6"></span>
+          <span class="palette-name">Rose</span>
+        </div>
+        <div class="palette-card" data-color="bronze">
+          <span class="palette-dot" style="background:#d6a77a"></span>
+          <span class="palette-name">Bronze</span>
         </div>
       </div>
     </div>
@@ -621,7 +639,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
   <!-- Interval beep -->
   <div class="settings-section" id="beep_settings">
     <div class="p-title">Interval Beep</div>
-    <div style="font-size:12px;color:var(--fg2);margin-bottom:14px">A reminder to check your chart on every candle. Start, stop and choose the interval (1m, 5m, or your own) from the 🔔 button in the top bar; the sound and timing are set here.</div>
+    <div style="font-size:12px;color:var(--fg2);margin-bottom:14px">A reminder to check your chart on every candle. Start, stop and choose the interval (1m, 5m, or your own) from the bell button in the top bar; the sound and timing are set here.</div>
     <div class="field"><label for="alert_anchor">Align beeps to</label>
       <select id="alert_anchor"><option value="555">NSE candles (from 9:15)</option><option value="0">Clock (:00, for MCX)</option><option value="-1">Crypto (UTC, same as Delta / Binance)</option></select>
     </div>
@@ -680,6 +698,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
       <button type="button" class="btn btn-ghost btn-sm" id="bk_cancel">Cancel</button>
     </div>
   </div>
+  </div>
 </div>
 
 <!-- ══ TAB: PROFILE ══ -->
@@ -693,6 +712,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
     <button type="button" class="btn btn-primary btn-sm" id="pf_signin">Sign in to save to the cloud</button>
   </div>
   <div class="pf-saved" id="pf_saved" aria-live="polite"></div>
+  <div class="set-cols">
   <!-- Trading Defaults -->
   <div class="settings-section">
     <div class="p-title">Trading profile</div>
@@ -792,6 +812,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
     <div class="p-title">Help</div>
     <div style="font-size:12px;color:var(--fg2);margin-bottom:12px">New here? A one-minute tour shows how everything works.</div>
     <div class="ac-row"><button type="button" class="btn btn-ghost btn-sm" id="pf_tour">Take the tour</button><button type="button" class="btn btn-ghost btn-sm" id="pf_demo">Try demo data</button><button type="button" class="btn btn-ghost btn-sm" id="pf_welcome">Run the welcome setup again</button></div>
+  </div>
   </div>
 </div>
 
@@ -981,12 +1002,12 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
 <nav class="social" aria-label="Castling Trader on social media"><a href="https://www.youtube.com/@castlingtrader" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/castlingtrader" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a><a href="https://www.linkedin.com/company/castlingtrader" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.facebook.com/CastlingTrader" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/castlingtrader" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://t.me/CastlingTrader" target="_blank" rel="noopener me" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></nav>
 <script src="region.js?v=696fbc99"></script>
 <script src="calc.js?v=f1e9565a"></script>
-<script src="journal.js?v=1e69ce35"></script>
+<script src="journal.js?v=28307a62"></script>
 <script src="projection.js?v=e7c41266"></script>
 <script src="alerts.js?v=510a8f50"></script>
-<script src="app.js?v=7c7f43bc"></script>
+<script src="app.js?v=f1e3fae7"></script>
 <script src="cloud.js?v=88d967a7"></script>
-<script src="profile.js?v=710d99cd"></script>
+<script src="profile.js?v=0741eb2a"></script>
 
 </body>
 </html>
