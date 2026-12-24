@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Trade on Chart · TradingMath</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131d2c">
+<link rel="stylesheet" href="fonts.css?v=140c3a0f">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=e7980349">
+<style>
+  .cn { max-width:460px; margin:0 auto; padding:48px 20px 56px; }
+  .cn h1 { font-size:24px; line-height:1.25; margin:18px 0 8px; }
+  .cn p, .cn li { font-size:14px; line-height:1.65; color:var(--fg2); }
+  .cn ul { padding-left:20px; margin:12px 0 20px; }
+  .cn a { color:var(--accent); }
+  .cn .btn { width:100%; margin-top:10px; }
+  .cn .field { margin-top:12px; }
+  .cn .or { text-align:center; font-size:12px; color:var(--fg3); margin:14px 0 2px; }
+  .cn #g { display:flex; justify-content:center; margin-top:16px; }
+  .cn #who { font-weight:600; color:var(--fg); overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main class="cn">
+  <p style="display:flex;align-items:center;gap:10px"><img src="logo-icon.svg" alt="" width="28" height="28"><b style="color:var(--fg)">TradingMath</b></p>
+  <section id="s_wait"><h1>One moment…</h1></section>
+  <section id="s_none" hidden><h1>Open this page from the extension</h1><p>In the Trade on Chart panel, open Settings, then "TradingMath sync", and press Connect.</p></section>
+  <section id="s_in" hidden>
+    <h1>Sign in to keep your trades</h1>
+    <p>Your closed trades from Trade on Chart will be saved in your TradingMath account, so you see them on every computer.</p>
+    <div id="g" hidden></div><div class="or" id="or" hidden>or with your email</div>
+    <div class="field"><label for="em">Email</label><input type="email" id="em" autocomplete="email"></div>
+    <button type="button" class="btn btn-primary" id="send">Email me a code</button>
+    <div id="cw" hidden><div class="field"><label for="code">6-digit code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <button type="button" class="btn btn-primary" id="ver">Sign in</button></div>
+  </section>
+  <section id="s_ok" hidden>
+    <h1>Connect this browser?</h1>
+    <p>Account: <span id="who"></span></p>
+    <ul><li id="cnt"></li><li>Every trade you close from now on is added by itself, live and paper.</li><li>Live trades also appear in your TradingMath journal.</li><li>The extension cannot see or change anything else in your account.</li></ul>
+    <button type="button" class="btn btn-primary" id="go">Connect</button>
+    <button type="button" class="btn btn-ghost" id="other">Use another account</button>
+  </section>
+  <section id="s_done" hidden><h1>Connected</h1><p>Your trades are being saved to <span id="who2"></span>. You can close this tab and go back to your chart.</p><p><a href="index.html">Open TradingMath</a></p></section>
+  <div id="msg" class="bk-msg" aria-live="polite" style="margin-top:14px"></div>
+  <p style="margin-top:28px;font-size:12px"><a href="privacy.html">Privacy</a></p>
+</main>
+<script src="connect.js?v=7ccc0044"></script>
+</body>
+</html>

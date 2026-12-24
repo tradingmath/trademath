@@ -7,6 +7,10 @@ $u  = require_user();
 if (strtolower(trim((string)($in['confirmEmail'] ?? ''))) !== $u['email']) fail('Type your email address to confirm.');
 
 $pdo = db();
+foreach (['ext_keys', 'ext_trades'] as $t) {                    // Trade on Chart extension; the tables exist only once someone has connected
+    try { $pdo->prepare("DELETE FROM $t WHERE user_id = ?")->execute([$u['id']]); }
+    catch (Throwable $e) { try { $pdo->query("SELECT 1 FROM $t LIMIT 1"); $there = true; } catch (Throwable $e2) { $there = false; } if ($there) { error_log('TradingMath delete failed: ' . $e->getMessage()); fail('Could not delete the account. Try again.', 500); } }
+}
 $pdo->beginTransaction();
 try {
     $pdo->prepare('DELETE FROM sync WHERE user_id = ?')->execute([$u['id']]);

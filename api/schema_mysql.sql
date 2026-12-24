@@ -42,3 +42,21 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   hits        INT UNSIGNED NOT NULL,
   reset_at    INT UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Trade on Chart extension. api/_ext.php also makes these two by itself the first time somebody connects.
+CREATE TABLE IF NOT EXISTS ext_keys (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id     BIGINT NOT NULL,
+  key_hash    CHAR(64) NOT NULL UNIQUE,     -- SHA-256 of the browser's key
+  created_at  BIGINT NOT NULL,
+  last_used   BIGINT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ext_trades (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id     BIGINT NOT NULL,
+  trade_id    VARCHAR(40) NOT NULL,         -- made by the extension; a trade is written once and never changed
+  created_at  BIGINT NOT NULL,
+  data        TEXT NOT NULL,                -- one closed trade, encrypted like sync.data
+  UNIQUE (user_id, trade_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

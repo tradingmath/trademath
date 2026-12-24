@@ -54,7 +54,7 @@
   function closeAuth() { el("authModal").hidden = true; }
   async function finishSignIn(email) {
     st.signedIn = true; st.email = email; closeAuth(); el("au_code").value = "";
-    render(); await reconcile();
+    render(); await reconcile(); pullExtension();
     document.dispatchEvent(new CustomEvent("tm:signedin", { detail: { email } }));
   }
 
@@ -133,6 +133,47 @@
     st.timer = setTimeout(() => push(false), 20000);
   };
 
+  /* ── trades from the "Trade on Chart" extension ──
+     Live trades are added to the journal once. How far we got (tocCursor) is part of the synced settings, next to the trades it describes, so another
+     device does not add them again and a trade you delete here stays deleted. Paper trades stay in the extension. */
+  const TOC_ID = "toc_", istDay = ms => new Date(ms + 19800000).toISOString().slice(0, 10), r2 = v => Math.round(v * 100) / 100;
+  function fromExtension(x) {
+    if (!x || x.mode !== "live" || !(x.entry > 0) || !(x.qty > 0)) return null;
+    const crypto = x.site === "delta" || x.site === "shark", dir = x.side === "SELL" ? -1 : 1, qty = Math.round(x.qty * (x.mult || 1) * 1e8) / 1e8, fx = x.usd ? x.fx || 1 : 1;
+    const und = x.opt ? String(x.name).split(" ")[0] : "", type = x.opt ? (/(CE|PE)$/.exec(x.symbol) || [])[1] || null : null, d1 = istDay(x.openedAt), d2 = istDay(x.closedAt), fees = r2((x.fees || 0) * fx);
+    const exit = Math.round((x.entry + dir * x.gross / qty) * 1e8) / 1e8;                         // the average exit: matches the profit the extension showed
+    return {
+      id: (TOC_ID + x.id).slice(0, 40), date: d1, market: crypto ? "Crypto" : x.opt ? (und === "BANKNIFTY" ? "BankNifty F&O" : "Nifty F&O") : "NSE Equity",
+      symbol: cleanSymbol(x.opt ? und : String(x.symbol).replace(/ \(BSE\)$/, "")) || null, instrument: crypto ? "crypto" : x.opt ? "options" : "equity", optType: type,
+      ...(crypto ? { fx, ccy: x.usd ? "USDT" : "INR" } : {}), dir: dir > 0 ? "LONG" : "SHORT", entry: x.entry, sl: x.sl || null, target: x.target || null, exit,
+      qty, lots: x.opt ? x.qty / x.lot : null, lotSize: x.opt ? x.lot : null, exits: d1 === d2 ? [] : [{ price: exit, qty, date: d2, fees }], fees: d1 === d2 ? fees : 0,
+      notes: (x.opt ? x.name + (x.expiry ? ", expiry " + x.expiry : "") + ". " : "") + "From Trade on Chart, " + x.broker + ".", setup: "", mistakes: [], confidence: 3, checklistSkipped: false,
+    };
+  }
+  let tocBusy = false;
+  async function pullExtension() {
+    if (!st.signedIn || tocBusy || (meta().version || 0) !== st.version || !el("ac_choose").hidden) return;      // first settle which copy of the journal is kept
+    tocBusy = true;
+    try {
+      for (let i = 0; i < 50; i++) {
+        const cur = Number((tmGet("tm_settings", {}) || {}).tocCursor) || 0, r = await api("ext_site.php?since=" + cur); if (!r.ok) return;
+        el("ac_toc").hidden = !r.browsers && !cur; el("ac_toc_txt").textContent = r.browsers ? "Connected on " + r.browsers + (r.browsers === 1 ? " browser" : " browsers") + ". Live trades you close there are added to this journal." : "Not connected on any browser."; el("ac_toc_off").hidden = !r.browsers;
+        if (!(r.cursor > cur)) return;
+        const have = new Set(trades.map(t => t.id)), add = r.trades.map(fromExtension).filter(t => t && !have.has(t.id));
+        if (add.length) {
+          trades = trades.concat(add); if (!tmSet("tm_trades", trades)) return; saveTrades(); refreshJournal();
+          showToast(add.length + (add.length === 1 ? " trade" : " trades") + " added from Trade on Chart");
+        }
+        saveSetting("tocCursor", r.cursor); if (!r.more) return;
+      }
+    } finally { tocBusy = false; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullExtension(); });
+  el("ac_toc_off").addEventListener("click", async () => {
+    if (!await tmAsk({ title: "Disconnect Trade on Chart?", body: "Every browser stops saving its trades to your account until you connect it again. Trades already saved stay.", ok: "Disconnect" })) return;
+    const r = await api("ext_site.php", { disconnectAll: true }); say(r.ok ? "Trade on Chart is disconnected." : r.error, !r.ok); pullExtension();
+  });
+
   async function start() {
     const r = await api("me.php");
     if (!r.ok || typeof r.signedIn !== "boolean") return;      // no server here: everything stays hidden
@@ -146,6 +187,7 @@
         b.querySelector("#cb_keep").onclick = async () => { setMeta({ version: st.version }); await push(true); };
       });
     }
+    pullExtension();
   }
 
   /* ── wiring ── */
