@@ -41,7 +41,7 @@ function lic_new_code(): string {
     return $s;
 }
 function lic_norm_code(string $s): string { return strtoupper(preg_replace('/[^A-Z0-9]/i', '', $s) ?? ''); }
-function lic_hash(string $s): string { return hash('sha256', 'toc-lic|' . $s); }
+function lic_hash(string $s): string { return hash('sha256', 'toc-lic|' . lic_norm_code($s)); }      // always the dash-free form, so a hash made from the dashed display code still matches a check
 
 function is_admin(array $user): bool {
     $allow = cfg('admin_emails', []);
