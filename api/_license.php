@@ -12,12 +12,18 @@ const LIC_DEVICE_IDLE  = 120 * 86400;   // a device not seen for this long frees
 
 function lic_tables(): void {
     $pdo = db();
-    try { $pdo->query('SELECT 1 FROM licenses LIMIT 1'); $pdo->query('SELECT 1 FROM license_devices LIMIT 1'); return; } catch (Throwable $e) { /* not there yet */ }
+    $haveLicenses = false;
+    try { $pdo->query('SELECT 1 FROM licenses LIMIT 1'); $haveLicenses = true; } catch (Throwable $e) { /* not there yet */ }
+    if ($haveLicenses) {
+        try { $pdo->query('SELECT code_enc FROM licenses LIMIT 1'); }
+        catch (Throwable $e) { try { $pdo->exec('ALTER TABLE licenses ADD COLUMN code_enc TEXT NULL'); } catch (Throwable $e2) { /* two requests raced to add it: fine */ } }
+        try { $pdo->query('SELECT 1 FROM license_devices LIMIT 1'); return; } catch (Throwable $e) { /* fall through: licenses exists, license_devices does not (should not normally happen) */ }
+    }
     $lite = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite';
     $id  = $lite ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY';
     $end = $lite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
     $pdo->exec("CREATE TABLE IF NOT EXISTS licenses (
-        id $id, code_hash CHAR(64) NOT NULL UNIQUE, label VARCHAR(80) NOT NULL DEFAULT '',
+        id $id, code_hash CHAR(64) NOT NULL UNIQUE, code_enc TEXT NULL, label VARCHAR(80) NOT NULL DEFAULT '',
         active TINYINT UNSIGNED NOT NULL DEFAULT 1, max_devices TINYINT UNSIGNED NOT NULL DEFAULT 1,
         expires_at BIGINT NOT NULL DEFAULT 0, created_at BIGINT NOT NULL, created_by VARCHAR(254) NOT NULL DEFAULT ''
     )$end");
@@ -52,6 +58,7 @@ function lic_row_out(array $row, array $devices): array {
         'id' => (int)$row['id'], 'label' => $row['label'], 'active' => (bool)$row['active'],
         'maxDevices' => (int)$row['max_devices'], 'expiresAt' => (int)$row['expires_at'] * 1000,
         'createdAt' => (int)$row['created_at'] * 1000, 'createdBy' => $row['created_by'],
+        'hasCode' => !empty($row['code_enc']),      // the plain code can be shown again - false for a code made before this existed
         'devices' => array_map(static fn($d) => [
             'id' => (int)$d['id'], 'note' => $d['note'], 'firstSeen' => (int)$d['first_seen'] * 1000, 'lastSeen' => (int)$d['last_seen'] * 1000,
         ], $devices),
