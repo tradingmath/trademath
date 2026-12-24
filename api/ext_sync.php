@@ -5,6 +5,7 @@ require __DIR__ . '/_ext.php';
 /* Called by the extension: {since, trades: [...]} adds closed trades and returns the ones it does not have yet. {bye: true} disconnects this browser.
    A trade is written once under its own id and never changed, so several computers can add at the same time without overwriting each other. */
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('Use POST.', 405);
+ext_tables();                                   // a browser can call before anybody has connected
 $u = ext_user(); $uid = (int)$u['id']; $pdo = db();
 $in = json_decode((string)file_get_contents('php://input', false, null, 0, 400000), true);
 if (!is_array($in)) fail('Bad request.');
