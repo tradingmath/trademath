@@ -4,6 +4,17 @@
 let trades   = [];
 let editId   = null;
 
+/* Paper trades logged here live in their own list with the same shape, so nothing that reads `trades` (reports, calendar, limits, planner, export) can count them.
+   The dialogs (close, add, details, delete) work on either list: tradeById / inBook / saveBook find the right one by the trade's id. */
+let paperTrades = [];
+let logPaper = (tmGet("tm_logmode", {}) || {}).paper === true;            // the Live / Paper switch above the Log button; remembered on this device only
+const isPaper   = id => paperTrades.some(t => t.id === id);
+const tradeById = id => trades.find(t => t.id === id) || paperTrades.find(t => t.id === id);
+const inBook    = (id, fn) => { if (isPaper(id)) paperTrades = fn(paperTrades); else trades = fn(trades); };
+function savePaper() { tmSet("tm_paper_trades", paperTrades); renderTodayTrades(); renderBackupInfo(); if (typeof TMPaper !== "undefined") TMPaper.render(); }
+const saveBook  = paper => paper ? savePaper() : saveTrades();
+const logTrade  = t => { (logPaper ? paperTrades : trades).push(t); saveBook(logPaper); };
+
 /* Every trade has the same shape whichever level logged it: market (from the fixed MARKETS list), symbol,
    instrument ("equity" | "options" | "futures") and optType. Older trades stored a symbol name or "Options (CE)"
    in the market field, which broke the Market filter; this repairs them once on load. */
@@ -80,6 +91,9 @@ function loadTrades() {
   trades.forEach(t => { if (normalizeTrade(t)) changed = true; });
   if (changed) tmSet("tm_trades", trades);
   window.trades = trades; // expose for calc.js checkDailyLimits
+  const pl = tmGet("tm_paper_trades", []);
+  paperTrades = (Array.isArray(pl) ? pl : []).filter(t => t && typeof t === "object" && (t.dir === "LONG" || t.dir === "SHORT"));
+  paperTrades.forEach(normalizeTrade);
   showRescueBanner();
   renderBackupInfo();
 }
@@ -92,10 +106,11 @@ function saveTrades() {
 }
 
 /* ── Backup & restore (Settings → Your data) ── */
-const BACKUP_KEYS = { settings: "tm_settings", checklist: "tm_checklist", alert: "tm_alert", projection: "tm_proj" };
+const BACKUP_KEYS = { settings: "tm_settings", checklist: "tm_checklist", alert: "tm_alert", projection: "tm_proj", paper: "tm_paper_trades" };
 function buildBackup() {
   const out = { app: "TradingMath", version: 1, exported: new Date().toISOString(), trades: trades.filter(t => !t.demo) };   // sample trades are never saved
   Object.keys(BACKUP_KEYS).forEach(k => { out[k] = tmGet(BACKUP_KEYS[k], null); });
+  out.paper = paperTrades;
   return out;
 }
 /* Backups are encrypted (AES-256-GCM), so the file is unreadable outside TradingMath and any edit to it is detected on restore.
@@ -131,7 +146,7 @@ function renderBackupInfo() {
   const el = $("bk_info"); if (!el) return;
   const last = tmGet("tm_last_backup", null);
   const when = last ? new Date(last).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : null;
-  el.textContent = trades.length + " trade" + (trades.length === 1 ? "" : "s") + " saved in this browser. " + (when ? "Last backup: " + when + "." : "You have never downloaded a backup.");
+  el.textContent = trades.length + " trade" + (trades.length === 1 ? "" : "s") + (paperTrades.length ? " and " + paperTrades.length + " paper trade" + (paperTrades.length === 1 ? "" : "s") : "") + " saved in this browser. " + (when ? "Last backup: " + when + "." : "You have never downloaded a backup.");
 }
 let pendingRestore = null;
 function readBackupFile(file) {
@@ -413,14 +428,13 @@ function quickLogTrade() {
     checklistSkipped: false
   };
 
-  trades.push(t);
-  saveTrades();
+  logTrade(t);
   renderTodayTrades();
   { const row = document.querySelector('.today-trade[data-id="' + t.id + '"]');      // the new trade slides in, so you see where it went
     if (row && row.animate && !lessMotion()) row.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
   if (typeof renderDailyBanner === "function") renderDailyBanner();
   
-  showToast(`✓ Logged: ${symLabel ? symLabel + " · " : ""}${t.dir === "LONG" ? "▲ LONG" : "▼ SHORT"} ${lc.units} ${unitWord} @ ${pxs(t, t.entry)}`);
+  showToast(`✓ Logged${logPaper ? " as paper" : ""}: ${symLabel ? symLabel + " · " : ""}${t.dir === "LONG" ? "▲ LONG" : "▼ SHORT"} ${lc.units} ${unitWord} @ ${pxs(t, t.entry)}`);
 }
 
 function openPreLogModal() {
@@ -509,12 +523,11 @@ $("pl_confirm").addEventListener("click", () => {
     confidence,
     checklistSkipped: unchecked > 0 && document.documentElement.dataset.ui === "pro",
   };
-  trades.push(t);
-  saveTrades();
+  logTrade(t);
   $("preLogModal").hidden = true;
   renderTodayTrades();
   if (typeof renderDailyBanner === "function") renderDailyBanner();
-  showToast(`✓ Logged ${lc.units} ${lc.isLots ? (lc.units === 1 ? "lot" : "lots") : "shares"} to Journal`);
+  showToast(`✓ Logged ${lc.units} ${lc.isLots ? (lc.units === 1 ? "lot" : "lots") : "shares"} ${logPaper ? "as a paper trade" : "to Journal"}`);
 });
 
 $("pl_cancel").addEventListener("click", () => { $("preLogModal").hidden = true; });
@@ -549,9 +562,10 @@ $("saveTradeBtn").addEventListener("click", () => {
   };
   if (!t.entry || !t.qty) { tmAsk({ title: "Missing details", body: "Entry price and Qty are required.", ok: "OK", cancel: false }); return; }
   if (t.entry <= 0 || t.qty <= 0 || [t.sl, t.target, t.exit].some(v => v != null && v <= 0) || t.fees < 0) { tmAsk({ title: "Check the numbers", body: "Prices and quantity must be greater than zero, and fees cannot be negative.", ok: "OK", cancel: false }); return; }
-  if (editId) { trades = trades.map(x => x.id === editId ? t : x); }
-  else { trades.push(t); }
-  saveTrades();
+  const paper = editId ? isPaper(editId) : TMPaper.view() === "paper";                        // the form belongs to the list that is on screen
+  if (editId) inBook(editId, l => l.map(x => x.id === editId ? t : x));
+  else (paper ? paperTrades : trades).push(t);
+  saveBook(paper);
   $("addForm").hidden = true;
   editId = null;
   refreshJournal();
@@ -563,7 +577,7 @@ $("saveTradeBtn").addEventListener("click", () => {
 /* ══════════════ TRADE DETAILS: the one-tap way to tidy a trade you logged in a hurry ══════════════ */
 let detailsId = null;
 function openDetails(id) {
-  const t = trades.find(x => x.id === id); if (!t) return;
+  const t = tradeById(id); if (!t) return;
   detailsId = id;
   $("d_info").textContent = `${t.dir} · ${t.date} · Entry ₹${t.entry}`;
   $("d_market").value = MARKETS.includes(t.market) ? t.market : "Other";
@@ -580,12 +594,12 @@ function closeDetails() { $("detailsModal").hidden = true; detailsId = null; }
 $("d_symbol").addEventListener("input", () => {            // a known symbol picks its own market
   const sym = SYMBOLS.find(x => x.name === cleanSymbol($("d_symbol").value));
   if (!sym) return;
-  const t = trades.find(x => x.id === detailsId);
+  const t = tradeById(detailsId);
   const inst = sym.indexOnly ? "options" : ((t && t.instrument) || (FNO_MARKETS.includes($("d_market").value) ? "options" : "equity"));
   $("d_market").value = marketForSymbol(sym, inst);
 });
 $("d_save").addEventListener("click", () => {
-  const t = trades.find(x => x.id === detailsId); if (!t) return;
+  const t = tradeById(detailsId); if (!t) return;
   t.market = $("d_market").value;
   t.symbol = cleanSymbol($("d_symbol").value) || null;
   t.setup  = $("d_setup").value.trim();
@@ -594,7 +608,7 @@ $("d_save").addEventListener("click", () => {
     t.leverage = parseFloat($("d_lev").value) || null;
     const fx = parseFloat($("d_fx").value); if (fx > 0) t.fx = fx;
   }
-  saveTrades();
+  saveBook(isPaper(t.id));
   closeDetails();
   if (!$("tab-journal").hidden) refreshJournal();
   showToast("✓ Trade updated");
@@ -611,7 +625,7 @@ const openQty   = t => Math.max(0, (t.qty || 0) - exitedQty(t));                
 const closeDefaultQty = t => (exitedQty(t) > 0 ? openQty(t) : t.qty) || "";                          // closing the rest: offer what is left, not the original total
 const closeQtyLabel   = t => exitedQty(t) > 0 ? `Exit Qty (remaining: ${openQty(t)})` : `Exit Qty (total: ${t.qty})`;
 function openCloseModal(id) {
-  const t = trades.find(x => x.id === id); if (!t) return;
+  const t = tradeById(id); if (!t) return;
   closeTradeId = id;
   partialMode  = false;
   $("cm_info").textContent  = `${t.dir} · ${t.market} · ${t.date}`;
@@ -640,7 +654,7 @@ function openCloseModal(id) {
 let feesTouched = false;
 /* Fill the Fees box with the round-trip taker fee + GST for the quantity being closed, unless the user typed their own. */
 function autoCryptoFees() {
-  const t = trades.find(x => x.id === closeTradeId);
+  const t = tradeById(closeTradeId);
   if (!t || t.instrument !== "crypto" || feesTouched || getAppSettings().showFees !== true) return;   // fees are only filled in when the user has turned them on
   const exit = parseFloat($("cm_exit").value), qty = parseFloat($("cm_qty").value) || t.qty;
   if (!(exit > 0) || !(qty > 0)) return;
@@ -670,7 +684,7 @@ $("cm_full_btn").addEventListener("click", () => {
   partialMode = false;
   $("cm_full_btn").classList.add("active");
   $("cm_partial_btn").classList.remove("active");
-  const t = trades.find(x => x.id === closeTradeId);
+  const t = tradeById(closeTradeId);
   if (t) $("cm_partial_label").textContent = closeQtyLabel(t);
   $("cm_qty").value = t ? closeDefaultQty(t) : "";
 });
@@ -679,7 +693,7 @@ $("cm_partial_btn").addEventListener("click", () => {
   partialMode = true;
   $("cm_partial_btn").classList.add("active");
   $("cm_full_btn").classList.remove("active");
-  const t = trades.find(x => x.id === closeTradeId);
+  const t = tradeById(closeTradeId);
   const remaining = t ? (t.qty - (t.exits || []).reduce((s, ex) => s + ex.qty, 0)) : "";
   $("cm_partial_label").textContent = `Exit Qty (remaining: ${remaining})`;
   $("cm_qty").value = "";
@@ -691,13 +705,13 @@ $("closeModal").addEventListener("click", e  => { if (e.target === $("closeModal
 $("cm_confirm").addEventListener("click", () => {
   const exit = parseFloat($("cm_exit").value);
   if (!exit) { $("cm_exit").focus(); return; }
-  const open = trades.find(x => x.id === closeTradeId);
+  const open = tradeById(closeTradeId);
   const stillOpen = open ? Math.max(0, (open.qty || 0) - (open.exits || []).reduce((s, ex) => s + (ex.qty || 0), 0)) : 0;
   const exitQty  = parseFloat($("cm_qty").value)  || 0;
   const exitFees = Math.max(0, parseFloat($("cm_fees").value) || 0);
   if (exitQty < 0 || exitQty > stillOpen + 1e-9) { showToast("Quantity must be between 0 and " + stillOpen + " (what is still open)."); $("cm_qty").focus(); return; }
   const funding  = parseFloat($("cm_funding").value) || 0;
-  trades = trades.map(t => {
+  inBook(closeTradeId, l => l.map(t => {
     if (t.id !== closeTradeId) return t;
     const updated = { ...t,
       entry: parseFloat($("cm_entry").value) || t.entry,
@@ -716,20 +730,20 @@ $("cm_confirm").addEventListener("click", () => {
       updated.qty  = exitedQty(t) + (parseFloat($("cm_qty").value) || stillOpen || t.qty);   // earlier partial exits stay part of the position
     }
     return updated;
-  });
-  saveTrades();
+  }));
+  saveBook(isPaper(closeTradeId));
   $("closeModal").hidden = true; closeTradeId = null;
   refreshJournal();
 });
 
 /* ══════════════ TODAY'S TRADES ══════════════ */
 function deleteTrade(id) {
-  const i = trades.findIndex(t => t.id === id);
+  const paper = isPaper(id), list = () => paper ? paperTrades : trades, i = list().findIndex(t => t.id === id);
   if (i < 0) return;
-  const removed = trades.splice(i, 1)[0];
-  const redraw = () => { saveTrades(); if (typeof refreshJournal === "function") refreshJournal(); if (typeof renderDailyBanner === "function") renderDailyBanner(); };
+  const removed = list().splice(i, 1)[0];
+  const redraw = () => { saveBook(paper); if (typeof refreshJournal === "function") refreshJournal(); if (typeof renderDailyBanner === "function") renderDailyBanner(); };
   redraw();
-  showToast("Trade deleted", { label: "Undo", fn: () => { trades.splice(Math.min(i, trades.length), 0, removed); redraw(); showToast("Trade restored"); } });
+  showToast("Trade deleted", { label: "Undo", fn: () => { list().splice(Math.min(i, list().length), 0, removed); redraw(); showToast("Trade restored"); } });
 }
 const deleteTodayTrade = deleteTrade;
 
@@ -757,22 +771,29 @@ function qtyLabel(t) {
 function renderTodayTrades() {
   const today  = todayStr();
   $("today_date").textContent = new Date().toLocaleDateString("en-IN", { weekday:"short", day:"numeric", month:"short" });
-  const todays = trades.filter(t => t.date === today);
+  const todays = (logPaper ? paperTrades : trades).filter(t => t.date === today);
+  const ext    = logPaper && typeof TMPaper !== "undefined" ? TMPaper.today() : { n: 0, pnl: 0, html: "" };      // the extension's paper trades of today, listed with yours
+  $("today_mode").hidden = !logPaper; todayEmptyText();
   const list   = $("today_list");
   const empty  = $("today_empty");
-  if (!todays.length) { list.innerHTML = ""; empty.style.display = "flex"; return; }
+  if (!todays.length && !ext.n) { list.innerHTML = ""; empty.style.display = "flex"; return; }
   empty.style.display = "none";
 
   const closedTodays = todays.filter(t => isClosed(t)), realizedTodays = todays.filter(hasRealized);
-  const todayPnlVal = realizedTodays.reduce((s, t) => s + (pnlForTrade(t) || 0), 0);
+  const todayPnlVal = realizedTodays.reduce((s, t) => s + (pnlForTrade(t) || 0), ext.pnl);
   const partialToday = realizedTodays.length - closedTodays.length;
-  const pnlSummaryHTML = realizedTodays.length ? `
+  const pnlSummaryHTML = realizedTodays.length || ext.n ? `
     <div class="today-sum ${todayPnlVal > 0 ? "pos" : todayPnlVal < 0 ? "neg" : ""}">
-      <span style="font-size:11px;color:var(--fg2);font-weight:500">Today's Realized P&amp;L · ${closedTodays.length} closed${partialToday ? " + " + partialToday + " partly closed" : ""}</span>
+      <span style="font-size:11px;color:var(--fg2);font-weight:500">Today's ${logPaper ? "Paper" : "Realized"} P&amp;L · ${closedTodays.length + ext.n} closed${partialToday ? " + " + partialToday + " partly closed" : ""}</span>
       <span class="td-mono ${todayPnlVal>=0?'td-pos':'td-neg'}" style="font-weight:700;font-size:16px">${todayPnlVal > 0 ? "+" : ""}${fmtINR(todayPnlVal)}</span>
     </div>` : "";
 
-  list.innerHTML = pnlSummaryHTML + todays.map(t => {
+  list.innerHTML = pnlSummaryHTML + todays.map(tradeRow).join("") + ext.html;
+  if (typeof renderDailyBanner === "function") renderDailyBanner();
+}
+function todayEmptyText() { $("today_empty").querySelector("b").textContent = logPaper ? "No paper trades yet today" : "No trades yet today"; }
+/* One trade as a box with its buttons: Today's Trades, and the paper trades in the Journal */
+function tradeRow(t) {
     const pnl    = pnlForTrade(t);
     const closed = isClosed(t);
     const pnlStr = !closed ? `<span style="color:var(--fg3)">OPEN</span>` : `<span class="${pnl>=0?'td-pos':'td-neg'}">${fmtINR(pnl)}</span>`;
@@ -796,8 +817,6 @@ function renderTodayTrades() {
       <div class="today-trade-meta">E: ${pxs(t, t.entry)} · SL: ${pxs(t, t.sl)} · Qty: ${qtyLabel(t)}${t.margin != null ? ` · Margin: ₹${fmtP(t.margin, 0)} (${t.marginActual ? "actual" : "est."})` : ""}${closed?` · Exit: ${t.exit ? pxs(t, t.exit) : "partial"}`:""}</div>
       ${closeBtn ? `<div style="margin-top:8px;text-align:right">${closeBtn}</div>` : ""}
     </div>`;
-  }).join("");
-  if (typeof renderDailyBanner === "function") renderDailyBanner();
 }
 
 /* ══════════════ MONTHLY CALENDAR ══════════════ */
@@ -1257,7 +1276,7 @@ $("bk_cancel").addEventListener("click", () => { pendingRestore = null; $("bk_co
    the quantity becomes the total, and every purchase is remembered in t.adds so nothing is lost. */
 let addTradeId = null;
 function openAddModal(id) {
-  const t = trades.find(x => x.id === id); if (!t || isClosed(t)) return;
+  const t = tradeById(id); if (!t || isClosed(t)) return;
   addTradeId = id;
   const lots = !!(t.lotSize && t.lots);
   $("ap_title").textContent = "Add to position: " + (t.symbol ? t.symbol : t.market);
@@ -1270,7 +1289,7 @@ function openAddModal(id) {
   $("addModal").hidden = false; apPreview(); setTimeout(() => $("ap_price").focus(), 40);
 }
 function apCalc() {
-  const t = trades.find(x => x.id === addTradeId); if (!t) return null;
+  const t = tradeById(addTradeId); if (!t) return null;
   const lots = !!(t.lotSize && t.lots), dir = t.dir === "LONG" ? 1 : -1, k = fxOf(t);
   const price = parseFloat($("ap_price").value), qIn = parseFloat($("ap_qty").value);
   if (!(price > 0) || !(qIn > 0)) return { t, ready: false };
@@ -1311,9 +1330,9 @@ $("ap_save").addEventListener("click", () => {
   if (sl > 0) t.sl = sl; if (tp > 0) t.target = tp;
   t.entryFees = (t.entryFees || 0) + fees;
   const id = t.id; $("addModal").hidden = true; addTradeId = null;
-  saveTrades(); refreshJournal(); if (typeof renderDailyBanner === "function") renderDailyBanner();
+  saveBook(isPaper(id)); refreshJournal(); if (typeof renderDailyBanner === "function") renderDailyBanner();
   showToast("Position updated: average " + (t.instrument === "crypto" ? "$" + fmtUsd(t.entry) : "₹" + fmtP(t.entry, 2)) + ", quantity " + t.qty,
-    { label: "Undo", fn: () => { const i = trades.findIndex(x => x.id === id); if (i >= 0) { trades[i] = JSON.parse(before); saveTrades(); refreshJournal(); showToast("Undone"); } } });
+    { label: "Undo", fn: () => { if (tradeById(id)) { inBook(id, l => l.map(x => x.id === id ? JSON.parse(before) : x)); saveBook(isPaper(id)); refreshJournal(); showToast("Undone"); } } });
 });
 
 /* ══════════════ ESTIMATED FEES FOR PAST TRADES (Settings → Fees and charges) ══════════════

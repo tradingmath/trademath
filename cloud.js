@@ -7,7 +7,7 @@
    choose what to keep. */
 (function () {
   const META = "tm_cloud";                                   // { version, auto }  (local only, never synced)
-  const SYNC_KEYS = ["tm_trades", "tm_settings", "tm_checklist", "tm_alert", "tm_proj"];
+  const SYNC_KEYS = ["tm_trades", "tm_settings", "tm_checklist", "tm_alert", "tm_proj", "tm_paper_trades"];
   const st = { signedIn: false, email: "", version: 0, updatedAt: 0, timer: null, busy: false, googleId: "", googleReady: false, apiReady: false };
   let paper = { email: "", cursor: null, on: false };           // paper trades of the signed-in account (paper.js); null: not read from this device yet
   const meta = () => tmGet(META, {}) || {};
@@ -117,7 +117,7 @@
     const r = await api("sync.php");
     if (!r.ok) { say(r.error || "Signed in, but the cloud copy could not be read.", true); return; }
     st.version = r.version; setMeta({ version: r.version });
-    const local = trades.length, cloud = r.data ? (r.data.trades || []).length : 0;
+    const local = trades.length + paperTrades.length, cloud = r.data ? (r.data.trades || []).length + (r.data.paper || []).length : 0;
     if (!r.data) { await push(true); say("Signed in. " + (local ? "Your data on this device was saved to the cloud." : "Nothing to save yet; it will sync as you log trades.")); return; }
     if (!local) { await pull(); return; }
     switchTab("settings");                                    // the choice is shown next to the account controls
@@ -200,7 +200,7 @@
     st.googleId = r.googleClientId || "";
     if (!st.signedIn) TMPaper.clear(true);                     // the sign-in ran out while this page was closed
     render();
-    if (st.signedIn && (meta().version || 0) !== st.version && trades.length) {   // cloud moved on while this device was away
+    if (st.signedIn && (meta().version || 0) !== st.version && (trades.length || paperTrades.length)) {   // cloud moved on while this device was away
       tmBanner("tm_cloud_banner", "<span><b>There is a newer copy of your data in the cloud.</b></span><button type=\"button\" id=\"cb_load\">Use the cloud copy</button><button type=\"button\" id=\"cb_keep\">Keep this device's data</button>", b => {
         b.querySelector("#cb_load").onclick = () => pull();
         b.querySelector("#cb_keep").onclick = async () => { setMeta({ version: st.version }); await push(true); };
