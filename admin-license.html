@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Trade on Chart - Licence codes</title><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--card:#171a21;--line:#262b36;--fg:#e7e9ee;--dim:#8a93a6;--acc:#4f8cff;--good:#35c48d;--bad:#f2645f;--warn:#e0a93a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI",Arial,sans-serif;padding:24px 16px 60px}
+main{max-width:920px;margin:0 auto}h1{font-size:19px;margin:0 0 4px}p.lead{color:var(--dim);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+input[type=text],input[type=number],input[type=email],input[type=date]{background:#0c0e13;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:8px 10px;font:inherit;width:100%}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+button.bad{background:var(--bad)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1;min-width:140px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px}
+.pill.on{background:rgba(53,196,141,.15);color:var(--good)}.pill.off{background:rgba(242,100,95,.15);color:var(--bad)}
+.dev{font-size:12px;color:var(--dim);margin:2px 0}
+.msg{font-size:13px;margin-top:10px}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+code.gen{font-size:18px;letter-spacing:1px;background:#0c0e13;border:1px solid var(--line);padding:8px 12px;border-radius:6px;display:inline-block}
+[hidden]{display:none!important}
+.sign{max-width:360px;margin:60px auto}
+a{color:var(--acc)}
+</style></head><body>
+<main>
+<section id="sign" class="sign card">
+  <h1>Trade on Chart - Licence codes</h1>
+  <p class="lead">Sign in with the same account used on TradingMath. Only an account on the admin list can see this page.</p>
+  <div id="s1"><label for="em">Email</label><input id="em" type="email" autocomplete="email">
+    <button id="bSend" style="margin-top:10px">Send me a code</button></div>
+  <div id="s2" hidden><label for="co">6-digit code</label><input id="co" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <button id="bVerify" style="margin-top:10px">Sign in</button></div>
+  <p id="signMsg" class="msg"></p>
+</section>
+
+<div id="app" hidden>
+<header><h1>Trade on Chart - Licence codes</h1><p class="lead">Signed in as <b id="who"></b> &middot; <a href="#" id="bOut">Sign out</a></p></header>
+
+<section class="card">
+  <h2 style="margin:0 0 12px;font-size:15px">New code</h2>
+  <div class="row">
+    <div><label for="nLabel">Who it's for</label><input id="nLabel" type="text" placeholder="e.g. Rohan - tester"></div>
+    <div><label for="nMax">PCs allowed</label><input id="nMax" type="number" min="1" max="20" value="1"></div>
+    <div><label for="nExp">Expires (optional)</label><input id="nExp" type="date"></div>
+    <div><button id="bCreate">Create code</button></div>
+  </div>
+  <div id="newCode" hidden style="margin-top:14px">
+    <label>Give this to them now - it is shown only once and cannot be shown again (only its hash is kept)</label>
+    <code class="gen" id="genCode"></code> <button class="ghost" id="bCopy">Copy</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin:0 0 12px;font-size:15px">Codes</h2>
+  <table><thead><tr><th>For</th><th>Status</th><th>PCs</th><th>Expires</th><th>Devices</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  <p id="empty" class="dev" hidden>No codes yet.</p>
+</section>
+</div>
+</main>
+<script src="admin-license.js?v=d9de3b02"></script>
+</body></html>

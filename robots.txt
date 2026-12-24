@@ -3,5 +3,6 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /tradingmath/api/
+Disallow: /tradingmath/admin-license.html
 
 Sitemap: https://castlingtrader.com/tradingmath/sitemap.xml

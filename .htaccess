@@ -70,6 +70,9 @@ AddType "text/markdown; charset=UTF-8" .md
     Header set Link '<https://castlingtrader.com/tradingmath/>; rel="canonical"'
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
+  <FilesMatch "^admin-license\.html$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
 </IfModule>
 
 # ── Friendly 404 page ──
