@@ -23,7 +23,7 @@ if ($list) {
         $t = ext_clean($r); if ($t === null) { if (is_array($r) && is_string($r['id'] ?? null)) $refused[] = $r['id']; continue; }
         $has->execute([$uid, $t['id']]); $there = $has->fetch(); $has->closeCursor(); if ($there) { $saved[] = $t['id']; continue; }
         if ($n >= EXT_MAX_TRADES) fail('Your account is full (' . EXT_MAX_TRADES . ' trades).', 413, ['saved' => $saved]);
-        try { $add->execute([$uid, $t['id'], $now, pack_data((string)json_encode($t, JSON_UNESCAPED_UNICODE))]); $n++; }
+        try { $add->execute([$uid, $t['id'], $now, pack_data((string)json_encode(ext_small($t), JSON_UNESCAPED_UNICODE))]); $n++; }
         catch (Throwable $e) { $has->execute([$uid, $t['id']]); $there = $has->fetch(); $has->closeCursor(); if (!$there) { error_log('TradingMath ext save failed: ' . $e->getMessage()); fail('Could not save. Try again.', 500); } }      // the same trade from another browser a moment ago is fine
         $saved[] = $t['id'];
     }

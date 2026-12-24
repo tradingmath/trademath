@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=140c3a0f">
 <link rel="icon" href="logo-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=e7980349">
+<link rel="stylesheet" href="styles.css?v=d4b85aa5">
 <script>
 /* Runs before the page paints: apply the saved theme and level now, and keep the page hidden until the app has
    finished setting itself up, so nothing flashes dark, then light, or jumps between modes. */
@@ -305,6 +305,7 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
       </div>
       <div id="today_list"></div>
       <div id="today_empty" class="empty-mini" style="display:none"><div class="es-ico" aria-hidden="true">🗒️</div><div><b>No trades yet today</b><span>Trades you log will appear here, with today's profit and loss.</span></div></div>
+      <div id="today_paper" hidden></div>
       </div>
     </div>
 
@@ -322,6 +323,8 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
         <button class="btn btn-primary btn-sm" id="showAddBtn">+ Add Trade</button>
       </div>
     </div>
+    <div id="jnl_mode" hidden></div>
+    <div id="jnl_paper" hidden></div>
     <div class="stats-row" id="statsRow">
       <div class="stat-card"><div class="stat-card-lbl">Total Trades</div><div class="stat-card-val acc" id="st_trades">0</div></div>
       <div class="stat-card"><div class="stat-card-lbl">Win Rate</div><div class="stat-card-val acc" id="st_wr">—</div></div>
@@ -1010,7 +1013,8 @@ setTimeout(function(){d.classList.remove("tm-boot")},2000);})();
 <script src="projection.js?v=e7c41266"></script>
 <script src="alerts.js?v=510a8f50"></script>
 <script src="app.js?v=f1e3fae7"></script>
-<script src="cloud.js?v=76f1f3e8"></script>
+<script src="paper.js?v=8b772e16"></script>
+<script src="cloud.js?v=a17ebf90"></script>
 <script src="profile.js?v=0741eb2a"></script>
 
 </body>

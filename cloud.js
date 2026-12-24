@@ -9,6 +9,7 @@
   const META = "tm_cloud";                                   // { version, auto }  (local only, never synced)
   const SYNC_KEYS = ["tm_trades", "tm_settings", "tm_checklist", "tm_alert", "tm_proj"];
   const st = { signedIn: false, email: "", version: 0, updatedAt: 0, timer: null, busy: false, googleId: "", googleReady: false, apiReady: false };
+  let paper = { email: "", cursor: null, on: false };           // paper trades of the signed-in account (paper.js); null: not read from this device yet
   const meta = () => tmGet(META, {}) || {};
   const setMeta = o => tmSet(META, Object.assign(meta(), o));
   const el = id => document.getElementById(id);
@@ -28,6 +29,7 @@
   }
 
   function render() {
+    if (paper.email !== (st.signedIn ? st.email : "")) { paper = { email: st.signedIn ? st.email : "", cursor: null, on: false }; TMPaper.clear(!st.signedIn); }      // signed out or another account
     el("ac_out").hidden = st.signedIn;
     el("ac_in").hidden = !st.signedIn;
     el("acctBtn").hidden = !st.apiReady || st.signedIn;
@@ -135,7 +137,7 @@
 
   /* ── trades from the "Trade on Chart" extension ──
      Live trades are added to the journal once. How far we got (tocCursor) is part of the synced settings, next to the trades it describes, so another
-     device does not add them again and a trade you delete here stays deleted. Paper trades stay in the extension. */
+     device does not add them again and a trade you delete here stays deleted. Paper trades never enter the journal (paper.js). */
   const TOC_ID = "toc_", istDay = ms => new Date(ms + 19800000).toISOString().slice(0, 10), r2 = v => Math.round(v * 100) / 100;
   function fromExtension(x) {
     if (!x || x.mode !== "live" || !(x.entry > 0) || !(x.qty > 0)) return null;
@@ -150,25 +152,41 @@
       notes: (x.opt ? x.name + (x.expiry ? ", expiry " + x.expiry : "") + ". " : "") + "From Trade on Chart, " + x.broker + ".", setup: "", mistakes: [], confidence: 3, checklistSkipped: false,
     };
   }
-  let tocBusy = false;
+  /* How far the journal got. Paper trades alone move only this device's own mark: writing tocCursor would upload the whole journal again for nothing.
+     The mark counts only while tocCursor is still the one it was made with (a restored or downloaded journal starts from its own again). */
+  const tocBase = () => Number((tmGet("tm_settings", {}) || {}).tocCursor) || 0;
+  const tocDone = () => { const b = tocBase(), m = meta().toc; return m && m.email === st.email && m.base === b && m.cur > b ? m.cur : b; };
+  let tocBusy = false, tocAgain = false;
   async function pullExtension() {
-    if (!st.signedIn || tocBusy || (meta().version || 0) !== st.version || !el("ac_choose").hidden) return;      // first settle which copy of the journal is kept
-    tocBusy = true;
+    if (!st.signedIn) return; if (tocBusy) { tocAgain = true; return; }
+    tocBusy = true; const p = paper;
     try {
-      for (let i = 0; i < 50; i++) {
-        const cur = Number((tmGet("tm_settings", {}) || {}).tocCursor) || 0, r = await api("ext_site.php?since=" + cur); if (!r.ok) return;
-        el("ac_toc").hidden = !r.browsers && !cur; el("ac_toc_txt").textContent = r.browsers ? "Connected on " + r.browsers + (r.browsers === 1 ? " browser" : " browsers") + ". Live trades you close there are added to this journal." : "Not connected on any browser."; el("ac_toc_off").hidden = !r.browsers;
-        if (!(r.cursor > cur)) return;
-        const have = new Set(trades.map(t => t.id)), add = r.trades.map(fromExtension).filter(t => t && !have.has(t.id));
-        if (add.length) {
-          trades = trades.concat(add); if (!tmSet("tm_trades", trades)) return; saveTrades(); refreshJournal();
-          showToast(add.length + (add.length === 1 ? " trade" : " trades") + " added from Trade on Chart");
+      if (p.cursor === null) { const c = await TMPaper.open(p.email); if (p !== paper) return; p.cursor = c; }
+      for (let i = 0; i < 100; i++) {
+        const ready = (meta().version || 0) === st.version && el("ac_choose").hidden;            // false: first settle which copy of the journal is kept
+        const done = tocDone(), since = ready ? Math.min(p.cursor, done) : p.cursor, r = await api("ext_site.php?since=" + since);
+        if (!r.ok || p !== paper) return;
+        p.on = r.browsers > 0; TMPaper.add(r.browsers, r.trades); if (r.cursor > p.cursor) { p.cursor = r.cursor; TMPaper.keep(p.email, p.cursor); }
+        el("ac_toc").hidden = !r.browsers && !done; el("ac_toc_txt").textContent = r.browsers ? "Connected on " + r.browsers + (r.browsers === 1 ? " browser" : " browsers") + ". Live trades you close there are added to this journal. Paper trades are under Journal, Paper." : "Not connected on any browser."; el("ac_toc_off").hidden = !r.browsers;
+        if (r.cursor <= since) return;
+        if (ready && since === done && tocDone() === done) {
+          const have = new Set(trades.map(t => t.id)), add = r.trades.map(fromExtension).filter(t => t && !have.has(t.id));
+          if (add.length) {
+            trades = trades.concat(add); if (!tmSet("tm_trades", trades)) return; saveTrades(); refreshJournal();
+            showToast(add.length + (add.length === 1 ? " trade" : " trades") + " added from Trade on Chart");
+            saveSetting("tocCursor", r.cursor);
+          } else setMeta({ toc: { email: st.email, base: tocBase(), cur: r.cursor } });
         }
-        saveSetting("tocCursor", r.cursor); if (!r.more) return;
+        if (!r.more && (!ready || tocDone() >= p.cursor)) return;
       }
-    } finally { tocBusy = false; }
+    } finally { tocBusy = false; if (tocAgain) { tocAgain = false; pullExtension(); } }
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullExtension(); });
+  /* When to look: on opening or coming back to the page, at once when the extension in this browser says it saved a trade, and once a minute for trades
+     closed on another computer. Only while the page is in view and a browser is connected; an answer with nothing new is about 60 bytes. */
+  const seen = () => document.visibilityState === "visible";
+  document.addEventListener("visibilitychange", () => { if (seen()) pullExtension(); });
+  window.addEventListener("message", e => { if (e.source === window && e.origin === location.origin && e.data && e.data.toc === "toc-new" && seen()) pullExtension(); });
+  setInterval(() => { if (seen() && paper.on) pullExtension(); }, 60000);
   el("ac_toc_off").addEventListener("click", async () => {
     if (!await tmAsk({ title: "Disconnect Trade on Chart?", body: "Every browser stops saving its trades to your account until you connect it again. Trades already saved stay.", ok: "Disconnect" })) return;
     const r = await api("ext_site.php", { disconnectAll: true }); say(r.ok ? "Trade on Chart is disconnected." : r.error, !r.ok); pullExtension();
@@ -180,6 +198,7 @@
     el("account_sec").hidden = false; st.apiReady = true;
     st.signedIn = r.signedIn; st.email = r.email || ""; st.version = r.version || 0; st.updatedAt = r.updatedAt || 0;
     st.googleId = r.googleClientId || "";
+    if (!st.signedIn) TMPaper.clear(true);                     // the sign-in ran out while this page was closed
     render();
     if (st.signedIn && (meta().version || 0) !== st.version && trades.length) {   // cloud moved on while this device was away
       tmBanner("tm_cloud_banner", "<span><b>There is a newer copy of your data in the cloud.</b></span><button type=\"button\" id=\"cb_load\">Use the cloud copy</button><button type=\"button\" id=\"cb_keep\">Keep this device's data</button>", b => {

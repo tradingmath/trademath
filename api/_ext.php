@@ -61,10 +61,20 @@ function ext_clean($r): ?array {
     return $o;
 }
 
+/* Stored small: a value that is the usual one (no expiry, lot 1, a name equal to the symbol...) is left out and put back when read. Rows saved in full before this still read the same. */
+const EXT_USUAL = ['v' => 1, 'opt' => false, 'usd' => false, 'placed' => '', 'expiry' => '', 'unit' => '', 'reason' => '', 'lot' => 1, 'mult' => 1, 'fx' => 1, 'sl' => 0, 'target' => 0];
+function ext_small(array $t): array {
+    foreach (['entry', 'exit', 'gross', 'fees', 'pnl', 'fx', 'qty'] as $k) $t[$k] = round((float)$t[$k], 8);       // 53.69999999999891 is only calculation noise
+    foreach (EXT_USUAL as $k => $v) if ($t[$k] == $v) unset($t[$k]);
+    if ($t['name'] === $t['symbol']) unset($t['name']);
+    return $t;
+}
+function ext_full(array $t): array { return $t + ['name' => $t['symbol'] ?? ''] + EXT_USUAL; }
+
 /* Trades after a point. The last 3 seconds are left for the next call: two browsers saving at the same moment could otherwise skip one. */
 function ext_list(int $uid, int $since): array {
     $s = db()->prepare('SELECT id, data FROM ext_trades WHERE user_id = ? AND id > ? AND created_at < ? ORDER BY id LIMIT ' . EXT_PAGE);
     $s->execute([$uid, max(0, $since), time() - 2]); $rows = $s->fetchAll(); $out = []; $cur = max(0, $since);
-    foreach ($rows as $row) { $cur = (int)$row['id']; $j = unpack_data((string)$row['data']); $t = $j === null ? null : json_decode($j, true); if (is_array($t)) $out[] = $t; else error_log('TradingMath: could not open an extension trade'); }
+    foreach ($rows as $row) { $cur = (int)$row['id']; $j = unpack_data((string)$row['data']); $t = $j === null ? null : json_decode($j, true); if (is_array($t)) $out[] = ext_full($t); else error_log('TradingMath: could not open an extension trade'); }
     return ['trades' => $out, 'cursor' => $cur, 'more' => count($rows) === EXT_PAGE];
 }
